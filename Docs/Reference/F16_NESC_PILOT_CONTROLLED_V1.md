@@ -162,7 +162,64 @@ Results: §7.
 
 ## 7. Results
 
-(Filled in after the final test run.)
+Unity 6000.3.16f1. The regressions ran in a throwaway worktree at `9507d25`.
+
+### 7.1 New suites
+
+| Suite | Result |
+|---|---|
+| Edit mode `MavF16NescPilotValidation` | **56 / 0** |
+| Play Mode `MavF16NescPilotFlightValidationRunner` | **39 / 0**. Two separate Unity launches produced byte-identical reports |
+
+**Key numbers:**
+
+| Check | Result |
+|---|---|
+| NASA aero check-shots | 16/16, worst error 8.2 × 10⁻¹² |
+| NASA propulsion check-shots | 9/9, worst error 5.7 × 10⁻⁴ lbf |
+| 5 000-point sweep vs the evaluator | worst relative difference 6.7 × 10⁻¹⁶ (2 761 of the points have an input outside its table) |
+| CG transfer vs an independent r × F | 2.2 × 10⁻¹⁶ |
+| Unity component (float) | 5.6 × 10⁻⁸ relative |
+| Spawn trim (Maverick conventions) | α 2.65464°, elevator −3.24140°, throttle 0.13901, thrust 2 366.1 lbf. Equal to the independent trim to the 5th decimal |
+| NASA case 11, independent trim with NASA's conventions (US 1976 at geopotential altitude, flat-equivalent g 32.0531 ft/s²) | α **2.63861°** vs SIM 04 2.63873°; thrust 2 360.7 vs 2 364.65 lbf |
+| Production minus NASA | α +0.016°, from g 9.80665 vs 9.76979 m/s² and the atmosphere convention. Not a model difference |
+
+**Flight test (scripted commands from the trim; dt 0.02):**
+
+| Scenario | Result |
+|---|---|
+| Hands-off hold, 60 s | ΔV −0.39 m/s, Δh +7.6 m, Δθ 0.10°, bank 0.00°, nz 1.00 |
+| Pitch +0.3 / −0.15 stick | peak nz 2.39 g at α 8.2°; minimum nz 0.68 g; back to 1 g within 0.09 g |
+| Roll ±0.5 stick, 2 s | peak 70.8°/s, about 89° of bank; rate below 0.6°/s after release |
+| Pedal +0.5 | β −3.3°; below 0.07° after release |
+| Throttle idle → MIL → MAX | thrust equals the table in the same step (9 × 10⁻⁸) |
+| Level flight at MAX, 90 s | peak Mach **0.590** |
+| Dive at MAX | peak Mach 0.594 |
+| Tamper | a second aerodynamic model added in flight causes a Fault and zero loads afterwards |
+| Armed F-15 pilot rig | blocks entry; nothing armed |
+
+Every step of every run had owner 6, the body armed, exactly one load application, and g0 in the load set equal to the effective gravity.
+
+**Run history.** The gates below were wrong in the first run and were re-based. No production value changed.
+
+| Gate | First run | Fix |
+|---|---|---|
+| N1 table nodes | required a difference of exactly 0; failed at 2.8 × 10⁻¹⁷ | a 1 × 10⁻¹⁵ rounding gate |
+| N10 armed-body block | the test rigs were hidden objects, which `FindObjectsByType` does not see | visible rigs |
+| N10 effective gravity | asserted in edit mode, where no physics step fills the body's environment | moved to the Play Mode `[M]` check |
+| S6 thrust match | relative error vs max(1 lbf, T), which blows up where idle thrust crosses zero | relative to max(1 000 lbf, T) |
+
+### 7.2 Regressions (all unchanged)
+
+| Set | Result |
+|---|---|
+| Official Baseline v1 gate (`Tools/run_fdm_validation.ps1`; manifest with the 5 new surfaces, 87 HEAD `.cs` surfaces) | **PASS**: 1 585 / 0 over 25 counted suites, plus 3 Python checks |
+| 17 frozen F-15 suites | **757 / 0** |
+| F-15 pilot V1, headless / Play Mode | 49 / 0 / 31 / 0 |
+| F-15 pilot V2, headless / Play Mode | 54 / 0 / 57 / 0 |
+| F-15 research closeout | 39 / 0, **byte-identical** to `Docs/Reference/Data/F15/runtime_closeout/f15rt_playmode_report.txt` |
+| NASA R1: brick | 83 / 0 |
+| NASA R1: F-16 static aero | 37 / 1. The one failure is D-F3, the Morelli polynomial's Cn_β, kept as FAIL on purpose |
 
 ## 8. Known limits and next steps
 
