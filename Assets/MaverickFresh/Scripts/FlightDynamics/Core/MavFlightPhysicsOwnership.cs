@@ -59,7 +59,19 @@ namespace MaverickFresh.FlightDynamics
         /// from the validation-only <see cref="F15AfitResearch"/> owner; not NASA 836, not the production
         /// F-15 FCS, and not gameplay F15Replacement.
         /// </summary>
-        F15PilotControlledResearch = 5
+        F15PilotControlledResearch = 5,
+
+        /// <summary>
+        /// The PILOT-CONTROLLED NESC-configuration F-16
+        /// (<see cref="MavFlightPhysicsOwnership.F16NescPilotControlledConfigurationId"/>, exactly): NASA's
+        /// NESC F-16 aerodynamic and thrust tables, flown through a Maverick control law. It is the sole
+        /// live owner of physics; legacy is gated off; gravity is carried by the replacement load set
+        /// (standard g0) with the standard atmosphere for density. Entered only through
+        /// <see cref="MavFlightPhysicsOwnership.TryEnterF16NescPilotControlledOwnership"/> behind its own
+        /// safety hold (OFF by default), and dropped to Fault the step its preconditions stop holding.
+        /// Not the gameplay F16Replacement owner, not the frozen Morelli/TP-1538 F-16, not the F-16 FLCS.
+        /// </summary>
+        F16NescPilotControlled = 6
     }
 
     /// <summary>
@@ -329,13 +341,15 @@ namespace MaverickFresh.FlightDynamics
         {
             return owner != MavFlightPhysicsOwner.F16Replacement
                 && owner != MavFlightPhysicsOwner.F15AfitResearch
-                && owner != MavFlightPhysicsOwner.F15PilotControlledResearch;
+                && owner != MavFlightPhysicsOwner.F15PilotControlledResearch
+                && owner != MavFlightPhysicsOwner.F16NescPilotControlled;
         }
 
         /// <summary>
         /// Pure ownership rule: the replacement stack may write ONLY in F16Replacement, or - for the
         /// one research configuration, during validation - in F15AfitResearch, or - for the one
-        /// pilot-controlled research configuration - in F15PilotControlledResearch.
+        /// pilot-controlled research configuration - in F15PilotControlledResearch, or - for the one
+        /// pilot-controlled NESC F-16 configuration - in F16NescPilotControlled.
         ///
         /// Shadow returning false here is the entire point of shadow mode.
         /// </summary>
@@ -343,7 +357,8 @@ namespace MaverickFresh.FlightDynamics
         {
             return owner == MavFlightPhysicsOwner.F16Replacement
                 || owner == MavFlightPhysicsOwner.F15AfitResearch
-                || owner == MavFlightPhysicsOwner.F15PilotControlledResearch;
+                || owner == MavFlightPhysicsOwner.F15PilotControlledResearch
+                || owner == MavFlightPhysicsOwner.F16NescPilotControlled;
         }
 
         /// <summary>
@@ -420,6 +435,10 @@ namespace MaverickFresh.FlightDynamics
                 // with Rigidbody.useGravity off - the one replacement mode that does have its own term.
                 case MavFlightPhysicsOwner.F15AfitResearch:
                 case MavFlightPhysicsOwner.F15PilotControlledResearch:
+                    return MavGravityProvider.ReplacementLoadSet;
+
+                // The NESC pilot F-16 also carries gravity (standard g0) in the load set, never Unity's.
+                case MavFlightPhysicsOwner.F16NescPilotControlled:
                     return MavGravityProvider.ReplacementLoadSet;
 
                 case MavFlightPhysicsOwner.Legacy:
@@ -682,7 +701,8 @@ namespace MaverickFresh.FlightDynamics
 
             if (owner == MavFlightPhysicsOwner.F16Replacement
                 || owner == MavFlightPhysicsOwner.F15AfitResearch
-                || owner == MavFlightPhysicsOwner.F15PilotControlledResearch)
+                || owner == MavFlightPhysicsOwner.F15PilotControlledResearch
+                || owner == MavFlightPhysicsOwner.F16NescPilotControlled)
             {
                 error = "already in replacement mode; returning to shadow means handing physics back "
                         + "to legacy, which is a separate request";
@@ -740,6 +760,13 @@ namespace MaverickFresh.FlightDynamics
             if (owner == MavFlightPhysicsOwner.F15PilotControlledResearch)
             {
                 error = "the F-15 pilot-controlled research owner holds physics; return to legacy first";
+                debugRefusedActivations++;
+                return false;
+            }
+
+            if (owner == MavFlightPhysicsOwner.F16NescPilotControlled)
+            {
+                error = "the NESC F-16 pilot-controlled owner holds physics; return to legacy first";
                 debugRefusedActivations++;
                 return false;
             }
@@ -807,7 +834,8 @@ namespace MaverickFresh.FlightDynamics
         {
             owner = next;
             ownerReason = reason;
-            if (next != MavFlightPhysicsOwner.F15AfitResearch && next != MavFlightPhysicsOwner.F15PilotControlledResearch)
+            if (next != MavFlightPhysicsOwner.F15AfitResearch && next != MavFlightPhysicsOwner.F15PilotControlledResearch
+                && next != MavFlightPhysicsOwner.F16NescPilotControlled)
                 researchBody = null;
             EnforceArmingForCurrentOwner();
         }
@@ -853,7 +881,8 @@ namespace MaverickFresh.FlightDynamics
             else if (owner == MavFlightPhysicsOwner.Fault)
                 error = "ownership is in a fault; it must be cleared deliberately first";
             else if (owner == MavFlightPhysicsOwner.F16Replacement || owner == MavFlightPhysicsOwner.F15AfitResearch
-                     || owner == MavFlightPhysicsOwner.F15PilotControlledResearch)
+                     || owner == MavFlightPhysicsOwner.F15PilotControlledResearch
+                     || owner == MavFlightPhysicsOwner.F16NescPilotControlled)
                 error = "a replacement stack already owns physics (" + owner + ")";
             else if (body == null || !ReferenceEquals(governedBody, body))
                 error = "the research body must be exactly the body this authority governs";
@@ -976,6 +1005,22 @@ namespace MaverickFresh.FlightDynamics
         private void VerifyResearchOwnership()
         {
             string reason;
+            if (owner == MavFlightPhysicsOwner.F16NescPilotControlled)
+            {
+                if (!IsF16NescBodyStillValid(researchBody, out reason))
+                {
+                    debugF16NescPilotOwnershipStatus = "LOST: " + reason;
+                    EnterFault("NESC F-16 pilot-controlled ownership preconditions no longer hold: " + reason);
+                }
+                else if (f16NescGrant != null && !f16NescGrant.TryGrantResearchOwnership(researchBody, out reason))
+                {
+                    debugF16NescPilotOwnershipStatus = "LOST: " + reason;
+                    EnterFault("NESC F-16 pilot-controlled ownership preconditions no longer hold: the aircraft-layer grant refused: " + reason);
+                }
+
+                return;
+            }
+
             if (owner == MavFlightPhysicsOwner.F15PilotControlledResearch)
             {
                 if (!IsBodyStillValidFor(researchBody, F15PilotControlledConfigurationId, "pilot-controlled", out reason))
@@ -1038,7 +1083,8 @@ namespace MaverickFresh.FlightDynamics
             else if (owner == MavFlightPhysicsOwner.Fault)
                 error = "ownership is in a fault; it must be cleared deliberately first";
             else if (owner == MavFlightPhysicsOwner.F16Replacement || owner == MavFlightPhysicsOwner.F15AfitResearch
-                     || owner == MavFlightPhysicsOwner.F15PilotControlledResearch)
+                     || owner == MavFlightPhysicsOwner.F15PilotControlledResearch
+                     || owner == MavFlightPhysicsOwner.F16NescPilotControlled)
                 error = "a replacement stack already owns physics (" + owner + ")";
             else if (body == null || !ReferenceEquals(governedBody, body))
                 error = "the pilot-controlled body must be exactly the body this authority governs";
@@ -1086,6 +1132,134 @@ namespace MaverickFresh.FlightDynamics
 
             debugPilotControlledOwnershipStatus = "GRANTED: " + F15PilotControlledConfigurationId
                 + " is the sole live owner; source density + source gravity";
+            return true;
+        }
+
+        // ==================================================================== NESC F-16 pilot-controlled owner
+
+        /// <summary>The one configuration the NESC F-16 pilot-controlled owner state is for, ordinal.</summary>
+        public const string F16NescPilotControlledConfigurationId = "F16_NESC_S119_PILOT_CONTROLLED_V1";
+
+        /// <summary>The gravitational acceleration the NESC pilot F-16 must carry in its load set: standard g0.</summary>
+        public const float F16NescLoadSetGravityMps2 = 9.80665f;
+
+        [Header("NESC F-16 Pilot-Controlled Ownership")]
+        [Tooltip("OFF by default. The NESC-configuration pilot-controlled F-16 cannot become the live owner unless this is explicitly enabled on its own rig. No other aircraft is affected.")]
+        public bool allowF16NescPilotControlledOwnership = false;
+
+        [TextArea(2, 4)] public string debugF16NescPilotOwnershipStatus = "not requested";
+
+        /// <summary>The aircraft-layer grant the NESC F-16 owner was entered with; re-run every step.</summary>
+        private IMavResearchOwnershipGrant f16NescGrant;
+
+        /// <summary>
+        /// Makes the governed NESC-configuration PILOT-CONTROLLED F-16 the sole live owner of physics.
+        ///
+        /// Fails closed, with its own safety hold (<see cref="allowF16NescPilotControlledOwnership"/>, OFF by
+        /// default). Refused unless: the hold is released; ownership is not in a fault or already
+        /// replacement-owned; <paramref name="body"/> is exactly the governed body; its built profile carries
+        /// <see cref="F16NescPilotControlledConfigurationId"/> exactly; its environment is the standard
+        /// atmosphere for density with standard gravity (<see cref="F16NescLoadSetGravityMps2"/>) carried
+        /// through the load set; no other six-DoF body anywhere is armed; every registered legacy writer is
+        /// quiet; and the aircraft layer's <paramref name="grant"/> for this same id agrees. Nothing is
+        /// changed when it refuses. Re-verified every step; a lost precondition is a Fault.
+        /// </summary>
+        public bool TryEnterF16NescPilotControlledOwnership(
+            MavSixDoFBody body, IMavResearchOwnershipGrant grant, out string error)
+        {
+            error = null;
+            if (!allowF16NescPilotControlledOwnership)
+                error = "NESC F-16 pilot-controlled ownership is disabled by its safety hold "
+                        + "(allowF16NescPilotControlledOwnership is false)";
+            else if (owner == MavFlightPhysicsOwner.Fault)
+                error = "ownership is in a fault; it must be cleared deliberately first";
+            else if (owner == MavFlightPhysicsOwner.F16Replacement || owner == MavFlightPhysicsOwner.F15AfitResearch
+                     || owner == MavFlightPhysicsOwner.F15PilotControlledResearch
+                     || owner == MavFlightPhysicsOwner.F16NescPilotControlled)
+                error = "a replacement stack already owns physics (" + owner + ")";
+            else if (body == null || !ReferenceEquals(governedBody, body))
+                error = "the NESC F-16 body must be exactly the body this authority governs";
+            else if (grant == null
+                     || !string.Equals(grant.ResearchConfigurationId, F16NescPilotControlledConfigurationId, System.StringComparison.Ordinal))
+                error = "no NESC F-16 pilot-controlled ownership grant for " + F16NescPilotControlledConfigurationId;
+
+            if (error == null)
+            {
+                string reason;
+                if (!IsF16NescBodyStillValid(body, out reason))
+                    error = reason;
+                else if (AnotherBodyIsArmed(body, "NESC F-16 pilot-controlled", out reason))
+                    error = reason;
+                else if (!AllLegacyWritersQuiet(out reason))
+                    error = "legacy physical writers are still active: " + reason;
+                else if (!grant.TryGrantResearchOwnership(body, out reason))
+                    error = "the NESC F-16 grant refused: " + reason;
+            }
+
+            if (error != null)
+            {
+                debugRefusedActivations++;
+                debugF16NescPilotOwnershipStatus = "REFUSED: " + error;
+                error = "NESC F-16 pilot-controlled ownership refused: " + error;
+                return false;
+            }
+
+            SetOwner(MavFlightPhysicsOwner.F16NescPilotControlled,
+                "NESC F-16 pilot-controlled aircraft: " + F16NescPilotControlledConfigurationId + " is the sole live FDM owner");
+            researchBody = body;
+            f16NescGrant = grant;
+            EnforceArmingForCurrentOwner();
+
+            if (ViolatesExclusiveOwnership(owner) || !IsReplacementPhysicsAllowed(owner)
+                || IsLegacyPhysicsAllowed(owner) || !body.ArmedForLiveFlight)
+            {
+                debugRolledBackTransitions++;
+                SetOwner(MavFlightPhysicsOwner.Legacy,
+                    "rolled back: NESC F-16 pilot-controlled ownership did not settle exclusively on its body");
+                error = "NESC F-16 pilot-controlled ownership could not be confirmed; rolled back to legacy";
+                debugF16NescPilotOwnershipStatus = "ROLLED BACK";
+                return false;
+            }
+
+            debugF16NescPilotOwnershipStatus = "GRANTED: " + F16NescPilotControlledConfigurationId
+                + " is the sole live owner; standard atmosphere + standard gravity through the load set";
+            return true;
+        }
+
+        /// <summary>
+        /// The preconditions that must hold on EVERY step while the NESC F-16 owner holds physics: the same
+        /// governed body, exactly <see cref="F16NescPilotControlledConfigurationId"/>, standard-atmosphere
+        /// density, and standard gravity carried once through the load set.
+        /// </summary>
+        private bool IsF16NescBodyStillValid(MavSixDoFBody body, out string reason)
+        {
+            if (body == null || !ReferenceEquals(governedBody, body))
+            {
+                reason = "the NESC F-16 body is no longer the governed body";
+                return false;
+            }
+
+            if (body.activeProfile == null || !body.debugProfileValid
+                || !string.Equals(body.activeProfile.profileId, F16NescPilotControlledConfigurationId, System.StringComparison.Ordinal))
+            {
+                reason = "the body's profile is '" + (body.activeProfile != null ? body.activeProfile.profileId : "(none)")
+                         + "', not exactly " + F16NescPilotControlledConfigurationId;
+                return false;
+            }
+
+            MavFlightEnvironment environment = body.ResolveEnvironment(body.transform.position.y);
+            if (!environment.valid
+                || environment.densitySource != MavDensitySource.StandardAtmosphere
+                || !environment.OwnsGravityThroughLoadSet
+                || environment.loadSetGravityMps2 != F16NescLoadSetGravityMps2
+                || !string.Equals(environment.configurationId, F16NescPilotControlledConfigurationId, System.StringComparison.Ordinal))
+            {
+                reason = "standard-atmosphere density AND standard gravity through the load set are mandatory for the NESC F-16 owner ("
+                         + environment.status + ")";
+                return false;
+            }
+
+            reason = "OK";
             return true;
         }
 
