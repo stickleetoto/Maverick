@@ -200,3 +200,17 @@ NASA independent 6-DoF validation R1 adds **6 C# files** under `Assets/MaverickF
 | 83 | `nasa_brick_checkcase_validation` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavNasaBrickCheckCaseValidation.cs` — NASA check cases 2 and 3 suite |
 | 84 | `dave_ml_evaluator` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavDaveMlEvaluator.cs` — independent DAVE-ML evaluator |
 | 85 | `nasa_f16_static_aero_validation` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavNasaF16StaticAeroValidation.cs` — NASA F-16 static aero / case 11 trim suite |
+
+## Post-authority additions: F-16 NESC pilot-controlled V1
+
+The NESC-configuration pilot-controlled F-16 (`F16_NESC_S119_PILOT_CONTROLLED_V1`, `Docs/Reference/F16_NESC_PILOT_CONTROLLED_V1.md`) adds **5 C# files** in the inventoried roots: an edit-mode suite, a Play Mode runner and its driver, a menu wrapper and the prefab/scene builder. Its runtime code lives in `FlightDynamics/F16Nesc/`, outside the inventoried roots.
+
+`expected_head_cs_surface_count` goes from 82 to 87. Same convention: `EXCLUDED_WITH_REASON`, not counted, `pinned_at: HEAD` with the file's blob. The counted set, the totals, the authority commit and every other entry are unchanged.
+
+| # | ID | Classification | Counted | Source cardinality | Path / role |
+|---:|---|---|:---:|---:|---|
+| 86 | `f16_nesc_pilot_validation` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavF16NescPilotValidation.cs` — NESC F-16 pilot aircraft edit-mode suite (tables, check-shots, trim, ownership, governor) |
+| 87 | `f16_nesc_pilot_flight_runner` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavF16NescPilotFlightValidationRunner.cs` — NESC F-16 pilot aircraft Play Mode flight-test runner |
+| 88 | `f16_nesc_pilot_flight_driver` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescPilotFlightValidation.cs` — NESC F-16 pilot Play Mode flight-test driver (-f16npOut) |
+| 89 | `f16_nesc_pilot_validation_menu` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescPilotValidationMenu.cs` — menu entry for the NESC F-16 pilot edit-mode suite |
+| 90 | `f16_nesc_pilot_prefab_builder` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescPilotPrefabBuilder.cs` — NESC F-16 pilot prefab and flight-scene builder |
