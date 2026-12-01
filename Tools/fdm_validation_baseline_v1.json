@@ -31,7 +31,7 @@
   "expected_python_surface_count": 3,
   "enumeration_scope": "AUTHORITY_AND_HEAD",
   "enumeration_note": "The runner enumerates the declared roots at the authority commit AND at the checkout HEAD. The authority enumeration is a subset check - everything frozen there must still be listed - while the HEAD enumeration is exact, so a C# surface added to an authority root after the authority commit is a hard failure until it is listed here. Post-authority additions cannot be invisible.",
-  "expected_head_cs_surface_count": 82
+  "expected_head_cs_surface_count": 87
  },
  "implementation_paths": [
   "Tools/run_fdm_validation.ps1",
@@ -1061,6 +1061,61 @@
    "role": "NASA NESC F-16 static aero and case 11 trim comparison",
    "counted": false,
    "reason": "post-authority NASA 6-DoF R1 suite; requires the NASA F16_package files from an external, hash-verified path (not committed) and reports NOT RUN as a failure without them; outside the frozen Baseline v1 counted set, so not counted and the totals are unchanged",
+   "execution_mode": "EXCLUDED"
+  },
+  {
+   "id": "f16_nesc_pilot_validation",
+   "path": "Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavF16NescPilotValidation.cs",
+   "git_blob": "94bff6b998661d1fd873ed1e24a934dda94853c3",
+   "pinned_at": "HEAD",
+   "classification": "EXCLUDED_WITH_REASON",
+   "role": "NESC F-16 pilot aircraft edit-mode suite (tables, check-shots, trim, ownership, governor)",
+   "counted": false,
+   "reason": "post-authority F-16 NESC pilot-controlled V1 NESC F-16 pilot aircraft edit-mode suite (tables, check-shots, trim, ownership, governor); edit-mode suite; requires the NASA F16_package files from an external, hash-verified path (not committed) and reports NOT RUN as a failure without them; outside the frozen Baseline v1 counted set, so not counted and the totals are unchanged",
+   "execution_mode": "EXCLUDED"
+  },
+  {
+   "id": "f16_nesc_pilot_flight_runner",
+   "path": "Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavF16NescPilotFlightValidationRunner.cs",
+   "git_blob": "ea492774fcd0a05aae286fea3d006f00316c6589",
+   "pinned_at": "HEAD",
+   "classification": "EXCLUDED_WITH_REASON",
+   "role": "NESC F-16 pilot aircraft Play Mode flight-test runner",
+   "counted": false,
+   "reason": "post-authority F-16 NESC pilot-controlled V1 NESC F-16 pilot aircraft Play Mode flight-test runner; Play Mode runner (own driver, not the batch adapter); outside the frozen Baseline v1 counted set, so not counted and the totals are unchanged",
+   "execution_mode": "EXCLUDED"
+  },
+  {
+   "id": "f16_nesc_pilot_flight_driver",
+   "path": "Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescPilotFlightValidation.cs",
+   "git_blob": "792e1f2b3e51936c0c2ce29a614a32f84063e1e0",
+   "pinned_at": "HEAD",
+   "classification": "EXCLUDED_WITH_REASON",
+   "role": "NESC F-16 pilot Play Mode flight-test driver (-f16npOut)",
+   "counted": false,
+   "reason": "post-authority F-16 NESC pilot-controlled V1 NESC F-16 pilot Play Mode flight-test driver (-f16npOut); editor driver of the Play Mode runner; outside the frozen Baseline v1 counted set, so not counted and the totals are unchanged",
+   "execution_mode": "EXCLUDED"
+  },
+  {
+   "id": "f16_nesc_pilot_validation_menu",
+   "path": "Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescPilotValidationMenu.cs",
+   "git_blob": "66739873070aaf69163c885e487bf91919ba13b5",
+   "pinned_at": "HEAD",
+   "classification": "EXCLUDED_WITH_REASON",
+   "role": "menu entry for the NESC F-16 pilot edit-mode suite",
+   "counted": false,
+   "reason": "post-authority F-16 NESC pilot-controlled V1 menu entry for the NESC F-16 pilot edit-mode suite; editor menu wrapper; outside the frozen Baseline v1 counted set, so not counted and the totals are unchanged",
+   "execution_mode": "EXCLUDED"
+  },
+  {
+   "id": "f16_nesc_pilot_prefab_builder",
+   "path": "Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescPilotPrefabBuilder.cs",
+   "git_blob": "0c8679b268b9ead76806dd6db2edd4556a0818b4",
+   "pinned_at": "HEAD",
+   "classification": "EXCLUDED_WITH_REASON",
+   "role": "NESC F-16 pilot prefab and flight-scene builder",
+   "counted": false,
+   "reason": "post-authority F-16 NESC pilot-controlled V1 NESC F-16 pilot prefab and flight-scene builder; editor asset builder, not a test; outside the frozen Baseline v1 counted set, so not counted and the totals are unchanged",
    "execution_mode": "EXCLUDED"
   }
  ],

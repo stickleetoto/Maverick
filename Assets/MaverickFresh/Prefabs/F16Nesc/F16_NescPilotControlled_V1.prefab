@@ -1,0 +1,1439 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &387306694349623818
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1488000028128798596}
+  - component: {fileID: 3795751390454559770}
+  - component: {fileID: 4917173339387547485}
+  m_Layer: 0
+  m_Name: F-16Canopy
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1488000028128798596
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387306694349623818}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 12.40311, y: 12.40311, z: 12.40311}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7572578950519632359}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!33 &3795751390454559770
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387306694349623818}
+  m_Mesh: {fileID: 360634763880065780, guid: 6ee16a700debadc4885c84cb047f3207, type: 3}
+--- !u!23 &4917173339387547485
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387306694349623818}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: ee032880c09bce24d825a3308c0ebc47, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1195817825377964081
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7561498023419969894}
+  - component: {fileID: 1450163249138725671}
+  - component: {fileID: 2735927899199573252}
+  m_Layer: 0
+  m_Name: F-16WeaponRails
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7561498023419969894
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1195817825377964081}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 12.40311, y: 12.40311, z: 12.40311}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7572578950519632359}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!33 &1450163249138725671
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1195817825377964081}
+  m_Mesh: {fileID: 7631350285376499635, guid: 6ee16a700debadc4885c84cb047f3207, type: 3}
+--- !u!23 &2735927899199573252
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1195817825377964081}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1950124198965023405
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7454634675609695008}
+  - component: {fileID: 2364832888020753718}
+  - component: {fileID: 3883391754404265686}
+  m_Layer: 0
+  m_Name: F-16LandingOn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7454634675609695008
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1950124198965023405}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 12.40311, y: 12.40311, z: 12.40311}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7572578950519632359}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!33 &2364832888020753718
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1950124198965023405}
+  m_Mesh: {fileID: 7194164516405240758, guid: 6ee16a700debadc4885c84cb047f3207, type: 3}
+--- !u!23 &3883391754404265686
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1950124198965023405}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &2743114861263438720
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3511773156523761815}
+  - component: {fileID: 5503696446304774925}
+  - component: {fileID: 4856497609899090811}
+  m_Layer: 0
+  m_Name: F-16InstrGlass
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3511773156523761815
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2743114861263438720}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 12.40311, y: 12.40311, z: 12.40311}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7572578950519632359}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!33 &5503696446304774925
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2743114861263438720}
+  m_Mesh: {fileID: -6621294678227603169, guid: 6ee16a700debadc4885c84cb047f3207, type: 3}
+--- !u!23 &4856497609899090811
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2743114861263438720}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &3369440144695454243
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5403918324206889802}
+  - component: {fileID: 1609346382764195481}
+  - component: {fileID: 1720487829020050973}
+  m_Layer: 0
+  m_Name: F-16LandingOff
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5403918324206889802
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3369440144695454243}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 12.40311, y: 12.40311, z: 12.40311}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7572578950519632359}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!33 &1609346382764195481
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3369440144695454243}
+  m_Mesh: {fileID: 749084135508080603, guid: 6ee16a700debadc4885c84cb047f3207, type: 3}
+--- !u!23 &1720487829020050973
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3369440144695454243}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &4843174190335373743
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7572578950519632359}
+  m_Layer: 0
+  m_Name: Visual (F16.prefab copy, no collider)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7572578950519632359
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4843174190335373743}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.0000009536743, y: -0.87172484, z: -3.2167735}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2800534701377208268}
+  - {fileID: 1488000028128798596}
+  - {fileID: 7531544154780961899}
+  - {fileID: 3511773156523761815}
+  - {fileID: 5403918324206889802}
+  - {fileID: 7454634675609695008}
+  - {fileID: 7561498023419969894}
+  m_Father: {fileID: 4872062711717895533}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5510507857309508034
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7531544154780961899}
+  - component: {fileID: 5012833479071789244}
+  - component: {fileID: 3880067229282702994}
+  m_Layer: 0
+  m_Name: F-16Cockpit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7531544154780961899
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5510507857309508034}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 12.40311, y: 12.40311, z: 12.40311}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7572578950519632359}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!33 &5012833479071789244
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5510507857309508034}
+  m_Mesh: {fileID: 409787255913149515, guid: 6ee16a700debadc4885c84cb047f3207, type: 3}
+--- !u!23 &3880067229282702994
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5510507857309508034}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &5735402455861295317
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4872062711717895533}
+  - component: {fileID: 1853337581187196423}
+  - component: {fileID: 4964229083132048776}
+  - component: {fileID: 8167512679722200816}
+  - component: {fileID: 2464663385580625009}
+  - component: {fileID: 4878211729020839312}
+  - component: {fileID: 4335799145387465721}
+  - component: {fileID: 1312957255422192280}
+  - component: {fileID: 4336361732888822442}
+  - component: {fileID: 3817949205082737279}
+  - component: {fileID: 675010967733188533}
+  m_Layer: 0
+  m_Name: F16_NescPilotControlled_V1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4872062711717895533
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5735402455861295317}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7572578950519632359}
+  - {fileID: 1466849424643113829}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1853337581187196423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5735402455861295317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ce8c69748a640128ad2127f6a8c0c2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MaverickFresh.FlightDynamics.F16Nesc.MavF16NescPilotRig
+  commandSourceKind: 0
+  startOnFirstPhysicsStep: 1
+  releaseNescPilotSafetyHold: 1
+  startHeadingDeg: 0
+  body3d: {fileID: 4964229083132048776}
+  profile: {fileID: 8167512679722200816}
+  aero: {fileID: 2464663385580625009}
+  commandSource: {fileID: 4878211729020839312}
+  law: {fileID: 4335799145387465721}
+  actuator: {fileID: 1312957255422192280}
+  thrust: {fileID: 4336361732888822442}
+  body: {fileID: 3817949205082737279}
+  ownership: {fileID: 0}
+  debugStarted: 0
+  debugStartSucceeded: 0
+  debugStartStatus: not started
+  debugSpawnTrim:
+    status: 0
+    converged: 0
+    condition:
+      mode: 0
+      altitudeM: 0
+      trueAirspeedMps: 0
+      flightPathAngleDeg: 0
+      bankAngleDeg: 0
+    alphaDeg: 0
+    elevatorDeg: 0
+    flightPathAngleDeg: 0
+    pitchAttitudeDeg: 0
+    requiredThrustN: 0
+    availableThrustAtFullPowerN: 0
+    throttle01: 0
+    throttleDetermined: 0
+    propulsionDataAuthoritative: 0
+    iterations: 0
+    residual:
+      axialForceN: 0
+      normalForceN: 0
+      pitchMomentNm: 0
+      axialForceNorm: 0
+      normalForceNorm: 0
+      pitchMomentNorm: 0
+      drivenNorm: 0
+    hitAlphaBound: 0
+    hitElevatorBound: 0
+    report: 
+--- !u!54 &4964229083132048776
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5735402455861295317}
+  serializedVersion: 5
+  m_Mass: 9298.644
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 75673.625, y: 85576.49, z: 12850.465}
+  m_InertiaRotation: {x: 0.009155542, y: 0, z: 0, w: 0.9999581}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 0
+  m_ImplicitTensor: 0
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &8167512679722200816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5735402455861295317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3ed4f60f80747a6a6a98d36cb9add74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MaverickFresh.FlightDynamics.F16Nesc.MavF16NescPilotFlightDynamicsProfile
+  centerOfMassLocalM: {x: 0, y: 0, z: 0}
+  debugBuiltProfile:
+    profileId: F16_NESC_S119_PILOT_CONTROLLED_V1
+    displayName: F-16 (NASA NESC S-119 model) - pilot-controlled V1
+    description: 'Physics: NASA NESC F-16 S-119 aerodynamic and steady-thrust tables
+      (F16_aero.dml / F16_prop.dml, hash-pinned), NESC mass and inertia (637.1595
+      slug, CG 25 % MAC), standard atmosphere, standard gravity. Control: Maverick
+      F-16 control law v0.1 (load-factor / roll-rate / sideslip augmentation) behind
+      a Maverick Mach governor; MAVERICK_TUNED_NON_AUTHORITATIVE. NOT the F-16 FLCS,
+      NOT a real-aircraft flight test match, NOT valid above Mach 0.6 (the public
+      model has no Mach effects), NO engine lag (the NESC model has none), NO actuator
+      dynamics (none in the NESC model), NO landing gear or ground model.'
+    referenceGeometry:
+      wingAreaM2: 27.870913
+      wingSpanM: 9.144
+      meanAerodynamicChordM: 3.450336
+    massProperties:
+      massKg: 9298.644
+      centerOfMassLocalM: {x: 0, y: 0, z: 0}
+      inertiaTensorKgM2: {x: 75673.625, y: 85576.49, z: 12850.465}
+      inertiaTensorRotationEulerDeg: {x: 1.0491624, y: 0, z: 0}
+    envelope:
+      alphaMinDeg: -10
+      alphaMaxDeg: 45
+      betaMinDeg: -30
+      betaMaxDeg: 30
+      minMach: 0
+      maxMach: 0.6
+    controlSurfaceLimits:
+      elevatorMinDeg: -25
+      elevatorMaxDeg: 25
+      aileronMinDeg: -21.5
+      aileronMaxDeg: 21.5
+      rudderMinDeg: -30
+      rudderMaxDeg: 30
+      leadingEdgeFlapMinDeg: 0
+      leadingEdgeFlapMaxDeg: 0
+    propulsionInstallationId: unspecified
+    declaredEngineCount: 0
+    useGravity: 1
+    zeroUnityLinearDamping: 1
+    zeroUnityAngularDamping: 1
+  debugProfileStatus: 'VALID: OK'
+  debugEnvironmentStatus: not resolved
+--- !u!114 &2464663385580625009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5735402455861295317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 361ba80d4be848eebb24f8052576c8e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MaverickFresh.FlightDynamics.F16Nesc.MavF16NescAeroModel
+  referenceGeometry:
+    wingAreaM2: 27.870913
+    wingSpanM: 9.144
+    meanAerodynamicChordM: 3.450336
+  xcgFraction: 0.25
+  debugAboutMrc:
+    cx: 0
+    cy: 0
+    cz: 0
+    cl: 0
+    cm: 0
+    cn: 0
+  debugAboutCg:
+    cx: 0
+    cy: 0
+    cz: 0
+    cl: 0
+    cm: 0
+    cn: 0
+  debugEdgeHolds:
+    alpha: 0
+    beta: 0
+    elevator: 0
+  debugAlphaDeg: 0
+  debugBetaDeg: 0
+  debugAirspeedFtS: 0
+--- !u!114 &4878211729020839312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5735402455861295317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc637cd3aa5840fb964014b5ec249615, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MaverickFresh.FlightDynamics.MavKeyboardPilotCommandSource
+  pitchUpKey: 119
+  pitchUpAltKey: 273
+  pitchDownKey: 115
+  pitchDownAltKey: 274
+  rollLeftKey: 97
+  rollLeftAltKey: 276
+  rollRightKey: 100
+  rollRightAltKey: 275
+  yawLeftKey: 113
+  yawRightKey: 101
+  throttleUpKey: 304
+  throttleDownKey: 306
+  axisRiseRatePerSec: 2.5
+  axisReturnRatePerSec: 4
+  throttleRatePerSec: 0.5
+  pitchAxisLimit: 1
+  rollAxisLimit: 1
+  yawAxisLimit: 1
+  throttle01: 1
+  debugCommand:
+    pitch: 0
+    roll: 0
+    yaw: 0
+    throttle01: 0
+--- !u!114 &4335799145387465721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5735402455861295317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd9b1dcceff049e0b0c674edb3254111, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MaverickFresh.FlightDynamics.F16Nesc.MavF16NescPilotControlLaw
+  sixDoFBody: {fileID: 3817949205082737279}
+  actuator: {fileID: 1312957255422192280}
+  driveActuatorInFixedUpdate: 1
+  commandSource: {fileID: 4878211729020839312}
+  pilotCommand:
+    pitch: 0
+    roll: 0
+    yaw: 0
+    throttle01: 0
+  debugLastOutput:
+    throttle01: 0
+    elevatorDeg: 0
+    aileronDeg: 0
+    rudderDeg: 0
+    leadingEdgeFlapDeg: 0
+  debugLastCommand:
+    pitch: 0
+    roll: 0
+    yaw: 0
+    throttle01: 0
+  debugUsingCommandSource: 0
+  debugCommandSignalAvailable: 0
+  debugCommandResolution: 0
+  debugLastValidSourceCommand:
+    pitch: 0
+    roll: 0
+    yaw: 0
+    throttle01: 0
+  debugCommandSignalLossEvents: 0
+  debugDroveActuator: 0
+  debugStatus: idle
+  gains:
+    pitchCommandMode: 0
+    commandedLoadFactorAtFullAftStickG: 9
+    commandedLoadFactorAtFullForwardStickG: -3
+    commandedPitchRateAtFullStickDegSec: 30
+    turnCompensationEnabled: 1
+    maxTurnCompensationG: 4
+    minimumCosBankForTurnCompensation: 0.2588
+    loadFactorFeedbackGain: 2
+    pitchRateGainDegPerRadSec: 5
+    pitchRateIntegralGainDegPerRadSecPerSec: 2
+    pitchIntegralLimitDeg: 8
+    commandedRollRateAtFullStickDegSec: 270
+    rollRateGainDegPerRadSec: 2.5
+    commandedSideslipAtFullPedalDeg: 8
+    sideslipGainDegPerDeg: 1.5
+    yawDamperGainDegPerRadSec: 3
+    yawRateWashoutTimeConstantSeconds: 2
+    aileronRudderInterconnectDegPerRadSec: 0.5
+    scheduleGainsWithDynamicPressure: 1
+    referenceDynamicPressurePa: 24000
+    minimumGainScale: 0.25
+    maximumGainScale: 4
+    minimumControlSpeedMps: 30
+    limiterBlendBandRadSec: 0.05
+    surfaceSignElevator: -1
+    surfaceSignAileron: -1
+    surfaceSignRudder: -1
+  angleOfAttackLimiter:
+    enabled: 1
+    maxAlphaDeg: 25
+    minAlphaDeg: -5
+    rateCeilingGainPerSec: 2.5
+  loadFactorLimiter:
+    enabled: 1
+    maxLoadFactorG: 9
+    minLoadFactorG: -3
+    measuredMarginGain: 1
+  rollRateLimiter:
+    enabled: 1
+    maxRollRateDegSec: 270
+    authorityFadeStartAlphaDeg: 15
+    authorityFadeEndAlphaDeg: 28
+    minimumAuthorityFactor: 0.25
+  machGovernor:
+    throttleFadeStartMach: 0.55
+    throttleIdleMach: 0.6
+    overspeedMach: 0.6
+    overspeedPitchPerMach: 15
+    maxOverspeedPitch: 0.3
+  fallbackLimits:
+    elevatorMinDeg: -5
+    elevatorMaxDeg: 5
+    aileronMinDeg: -5
+    aileronMaxDeg: 5
+    rudderMinDeg: -5
+    rudderMaxDeg: 5
+    leadingEdgeFlapMinDeg: 0
+    leadingEdgeFlapMaxDeg: 0
+  lawState:
+    pitchIntegralDeg: 0
+    yawRateLowPassRadSec: 0
+  debugLaw:
+    gainScale: 0
+    measuredLoadFactorG: 0
+    loadFactorMeasurementValid: 0
+    commandedLoadFactorG: 0
+    bankAngleDeg: 0
+    cosBank: 0
+    attitudeValid: 0
+    turnCompensationApplied: 0
+    levelTurnLoadFactorG: 0
+    rawPitchRateCommandRadSec: 0
+    limitedPitchRateCommandRadSec: 0
+    pitchRateErrorRadSec: 0
+    pitchSurfaceDemandDeg: 0
+    elevatorSaturated: 0
+    alphaPitchRateCeilingRadSec: 0
+    loadFactorPitchRateCeilingRadSec: 0
+    loadFactorPitchRateFloorRadSec: 0
+    alphaLimiterBinding: 0
+    loadFactorLimiterBinding: 0
+    rawRollRateCommandRadSec: 0
+    limitedRollRateCommandRadSec: 0
+    rollAuthorityFactor: 0
+    rollRateLimiterBinding: 0
+    commandedSideslipDeg: 0
+    sideslipErrorDeg: 0
+    washedOutYawRateRadSec: 0
+  debugGovernor:
+    mach: 0
+    throttleCeiling01: 0
+    throttleLimited: 0
+    overspeedPitchFloor: 0
+    pitchRaised: 0
+    beyondModelMach: 0
+  debugGovernedCommand:
+    pitch: 0
+    roll: 0
+    yaw: 0
+    throttle01: 0
+  debugPeakMach: 0
+  debugSecondsBeyondModelMach: 0
+--- !u!114 &1312957255422192280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5735402455861295317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bef9775854fb20741ab949e1ce2c8e3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MaverickFresh.FlightDynamics.F16.MavF16ControlActuator
+  sixDoFBody: {fileID: 3817949205082737279}
+  command:
+    throttle01: 0
+    elevatorDeg: 0
+    aileronDeg: 0
+    rudderDeg: 0
+    leadingEdgeFlapDeg: 0
+  elevatorRateLimitDegSec: 0
+  aileronRateLimitDegSec: 0
+  rudderRateLimitDegSec: 0
+  leadingEdgeFlapRateLimitDegSec: 0
+  actual:
+    throttle01: 0
+    elevatorDeg: 0
+    aileronDeg: 0
+    rudderDeg: 0
+    leadingEdgeFlapDeg: 0
+  debugCommandClamped: 0
+  debugUsingPhysicalProfileLimits: 0
+--- !u!114 &4336361732888822442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5735402455861295317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 365a544ffa9d4b5dab201a1908f43e87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MaverickFresh.FlightDynamics.F16Nesc.MavF16NescThrustModel
+  debugThrottle01: 0
+  debugPwrPercent: 0
+  debugThrustLbf: 0
+  debugAltitudeFt: 0
+  debugMach: 0
+  debugOutsideTables: 0
+--- !u!114 &3817949205082737279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5735402455861295317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d1546e73ef4ade40bdaaa6775b26ffc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MaverickFresh.FlightDynamics.MavSixDoFBody
+  simulationEnabled: 0
+  applyMassPropertiesOnEnable: 1
+  zeroUnityDampingWhenEnabled: 1
+  requireOperationalReadinessForLoadApplication: 1
+  allowStructuralOnlyLoadApplication: 0
+  acceptNonAuthoritativePropulsion: 0
+  applyBackendGyroscopicCompensation: 1
+  acknowledgeIncompleteAngularDynamicsForTesting: 0
+  conflictingLegacyPhysicsComponents:
+  - MavAeroBody
+  - MavAtmosphericEngine
+  - MavMouseFlightJet
+  - MavInstructorController
+  - MavThrustVectorControl
+  profileProvider: {fileID: 8167512679722200816}
+  autoApplyProfileConfiguration: 1
+  activeProfile:
+    profileId: F16_NESC_S119_PILOT_CONTROLLED_V1
+    displayName: F-16 (NASA NESC S-119 model) - pilot-controlled V1
+    description: 'Physics: NASA NESC F-16 S-119 aerodynamic and steady-thrust tables
+      (F16_aero.dml / F16_prop.dml, hash-pinned), NESC mass and inertia (637.1595
+      slug, CG 25 % MAC), standard atmosphere, standard gravity. Control: Maverick
+      F-16 control law v0.1 (load-factor / roll-rate / sideslip augmentation) behind
+      a Maverick Mach governor; MAVERICK_TUNED_NON_AUTHORITATIVE. NOT the F-16 FLCS,
+      NOT a real-aircraft flight test match, NOT valid above Mach 0.6 (the public
+      model has no Mach effects), NO engine lag (the NESC model has none), NO actuator
+      dynamics (none in the NESC model), NO landing gear or ground model.'
+    referenceGeometry:
+      wingAreaM2: 27.870913
+      wingSpanM: 9.144
+      meanAerodynamicChordM: 3.450336
+    massProperties:
+      massKg: 9298.644
+      centerOfMassLocalM: {x: 0, y: 0, z: 0}
+      inertiaTensorKgM2: {x: 75673.625, y: 85576.49, z: 12850.465}
+      inertiaTensorRotationEulerDeg: {x: 1.0491624, y: 0, z: 0}
+    envelope:
+      alphaMinDeg: -10
+      alphaMaxDeg: 45
+      betaMinDeg: -30
+      betaMaxDeg: 30
+      minMach: 0
+      maxMach: 0.6
+    controlSurfaceLimits:
+      elevatorMinDeg: -25
+      elevatorMaxDeg: 25
+      aileronMinDeg: -21.5
+      aileronMaxDeg: 21.5
+      rudderMinDeg: -30
+      rudderMaxDeg: 30
+      leadingEdgeFlapMinDeg: 0
+      leadingEdgeFlapMaxDeg: 0
+    propulsionInstallationId: unspecified
+    declaredEngineCount: 0
+    useGravity: 1
+    zeroUnityLinearDamping: 1
+    zeroUnityAngularDamping: 1
+  aerodynamicModel: {fileID: 2464663385580625009}
+  propulsionModel: {fileID: 4336361732888822442}
+  massProperties:
+    massKg: 9298.644
+    centerOfMassLocalM: {x: 0, y: 0, z: 0}
+    inertiaTensorKgM2: {x: 75673.625, y: 85576.49, z: 12850.465}
+    inertiaTensorRotationEulerDeg: {x: 1.0491624, y: 0, z: 0}
+  controlLaw: {fileID: 4335799145387465721}
+  controlSurfaceActuator: {fileID: 1312957255422192280}
+  pilotCommandSource: {fileID: 4878211729020839312}
+  controlInput:
+    throttle01: 0
+    elevatorDeg: 0
+    aileronDeg: 0
+    rudderDeg: 0
+    leadingEdgeFlapDeg: 0
+  telemetry: {fileID: 0}
+  debugProfileValid: 1
+  debugInsideProfileEnvelope: 0
+  debugProfileStatus: 'F16_NESC_S119_PILOT_CONTROLLED_V1: OK'
+  debugAtmosphere:
+    altitudeM: 0
+    temperatureK: 0
+    pressurePa: 0
+    densityKgM3: 0
+    speedOfSoundMps: 0
+  debugState:
+    worldPositionM: {x: 0, y: 0, z: 0}
+    worldVelocityMps: {x: 0, y: 0, z: 0}
+    aeroBodyVelocityMps: {x: 0, y: 0, z: 0}
+    aeroBodyRatesRadSec: {x: 0, y: 0, z: 0}
+    trueAirspeedMps: 0
+    mach: 0
+    dynamicPressurePa: 0
+    alphaRad: 0
+    betaRad: 0
+    specificForceAeroBodyG: {x: 0, y: 0, z: 0}
+    specificForceValid: 0
+    attitude:
+      pitchAttitudeRad: 0
+      bankAngleRad: 0
+      headingRad: 0
+      flightPathAngleRad: 0
+      valid: 0
+      nearVerticalSingularity: 0
+      flightPathValid: 0
+  debugCoefficients:
+    cx: 0
+    cy: 0
+    cz: 0
+    cl: 0
+    cm: 0
+    cn: 0
+  debugLoadSet:
+    aerodynamic:
+      forceAeroBodyN: {x: 0, y: 0, z: 0}
+      momentAeroBodyNm: {x: 0, y: 0, z: 0}
+    propulsive:
+      forceAeroBodyN: {x: 0, y: 0, z: 0}
+      momentAeroBodyNm: {x: 0, y: 0, z: 0}
+      reportedThrustN: 0
+      powerState01: 0
+      powerStateSpread01: 0
+      contributingEngineCount: 0
+      hasAuthoritativeData: 0
+    inertialCorrectionMomentAeroBodyNm: {x: 0, y: 0, z: 0}
+    totalForceAeroBodyN: {x: 0, y: 0, z: 0}
+    totalMomentAeroBodyNm: {x: 0, y: 0, z: 0}
+    aerodynamicContributions: 0
+    propulsiveContributions: 0
+    inertialContributions: 0
+    gravitationalForceAeroBodyN: {x: 0, y: 0, z: 0}
+    gravitationalContributions: 0
+    applied: 0
+    stepIndex: 0
+  debugLoads:
+    forceAeroBodyN: {x: 0, y: 0, z: 0}
+    momentAeroBodyNm: {x: 0, y: 0, z: 0}
+  debugUnityLocalForceN: {x: 0, y: 0, z: 0}
+  debugUnityLocalTorqueNm: {x: 0, y: 0, z: 0}
+  debugExternalMomentAeroBodyNm: {x: 0, y: 0, z: 0}
+  debugGyroscopicMomentAeroBodyNm: {x: 0, y: 0, z: 0}
+  debugFinalMomentAeroBodyNm: {x: 0, y: 0, z: 0}
+  debugGyroscopicApplied: 0
+  debugGyroscopicStatus: not evaluated
+  debugPhysicsStepIndex: 0
+  debugLoadApplications: 0
+  debugRejectedDuplicateApplications: 0
+  debugRejectedNonFiniteApplications: 0
+  debugEnvironment:
+    valid: 0
+    atmosphere:
+      altitudeM: 0
+      temperatureK: 0
+      pressurePa: 0
+      densityKgM3: 0
+      speedOfSoundMps: 0
+    densitySource: 0
+    gravitySource: 0
+    loadSetGravityMps2: 0
+    geometricAltitudeM: 0
+    configurationId: 
+    status: 
+  debugRejectedEnvironmentSteps: 0
+  debugRejectedGravityOwnershipSteps: 0
+  debugGravityStatus: not evaluated
+  debugInitialStateApplications: 0
+  debugInitialStateStatus: none
+  debugReadyForLiveFdm: 0
+  debugReadinessReason: not evaluated
+  debugReadiness:
+    level: 0
+    structurallyPrepared: 0
+    operationallyLiveReady: 0
+    structuralReason: 
+    operationalReason: 
+    summary: 
+  debugReadinessInputs:
+    hasRigidbody: 0
+    hasValidProfile: 0
+    hasAerodynamicModel: 0
+    hasControlSurfaceActuator: 0
+    hasControlLaw: 0
+    hasPropulsionModel: 0
+    aerodynamicGeometryMatchesProfile: 0
+    controlLawEnabledAndDriving: 0
+    controlLawBoundToThisBody: 0
+    actuatorEnabledAndBound: 0
+    propulsionAccepted: 0
+    angularDynamicsAccepted: 0
+    commandSourceIdentityMatches: 0
+    hasValidCommandSource: 0
+    singleControlLawEnabled: 0
+    legacyPhysicsOwnershipClear: 0
+  debugLegacyPhysicsOwner: none
+  debugRejectedNotLiveReadyApplications: 0
+  physicsOwnership: {fileID: 0}
+  debugShadowComputeSteps: 0
+  debugRejectedNotOwnerApplications: 0
+  debugShadowLoadSetFinite: 0
+--- !u!114 &675010967733188533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5735402455861295317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97015bcda6834f6a99a06cee316fc6e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MaverickFresh.FlightDynamics.F16Nesc.MavF16NescPilotHud
+  rig: {fileID: 1853337581187196423}
+  show: 1
+  toggleKey: 282
+--- !u!1 &6230018451579706724
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1466849424643113829}
+  - component: {fileID: 6023614190382020763}
+  - component: {fileID: 6914023888844661096}
+  m_Layer: 0
+  m_Name: Chase Camera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1466849424643113829
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6230018451579706724}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.05233596, y: 0, z: 0, w: 0.9986295}
+  m_LocalPosition: {x: 0, y: 4, z: -24}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4872062711717895533}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!20 &6023614190382020763
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6230018451579706724}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 60000
+  field of view: 60
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!81 &6914023888844661096
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6230018451579706724}
+  m_Enabled: 1
+--- !u!1 &6619870893167974813
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2800534701377208268}
+  - component: {fileID: 3982149477846543838}
+  - component: {fileID: 4676844871331244590}
+  m_Layer: 0
+  m_Name: F-16Airframe
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2800534701377208268
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6619870893167974813}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 12.40311, y: 12.40311, z: 12.40311}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7572578950519632359}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!33 &3982149477846543838
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6619870893167974813}
+  m_Mesh: {fileID: 2599323040912727325, guid: 6ee16a700debadc4885c84cb047f3207, type: 3}
+--- !u!23 &4676844871331244590
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6619870893167974813}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
