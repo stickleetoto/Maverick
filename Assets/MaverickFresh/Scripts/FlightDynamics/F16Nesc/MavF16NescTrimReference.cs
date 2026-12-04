@@ -95,6 +95,66 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
         /// </summary>
         public static bool IsUsableForSpawn(MavTrimResult trim, out string reason)
         {
+            return IsUsableForSpawnCore(trim, out reason);
+        }
+
+        /// <summary>Straight-and-level trim at a chosen condition (the game spawn); see <see cref="IsInsideGameSpawnEnvelope"/>.</summary>
+        public static MavTrimResult SolveSpawnTrim(float altitudeM, float trueAirspeedMps)
+        {
+            return SolveStraightAndLevel(altitudeM, trueAirspeedMps);
+        }
+
+        /// <summary>Highest Mach a spawn may have: where the Mach governor begins fading the throttle.</summary>
+        public const float GameSpawnMaxMach = 0.55f;
+
+        /// <summary>
+        /// Whether a spawn condition is inside the envelope the NESC pilot aircraft may start in: finite, above the
+        /// ground, inside the thrust tables (0..50 000 ft) and at or below <see cref="GameSpawnMaxMach"/> in the shared
+        /// standard atmosphere. A refusal arms nothing; there is no silent substitute condition.
+        /// </summary>
+        public static bool IsInsideGameSpawnEnvelope(float altitudeM, float trueAirspeedMps, out string reason)
+        {
+            if (float.IsNaN(altitudeM) || float.IsInfinity(altitudeM) || float.IsNaN(trueAirspeedMps) || float.IsInfinity(trueAirspeedMps))
+            {
+                reason = "the spawn condition is not finite";
+                return false;
+            }
+
+            if (altitudeM <= 0f)
+            {
+                reason = "the spawn altitude " + altitudeM.ToString("F0") + " m is not above the ground";
+                return false;
+            }
+
+            double altitudeFt = altitudeM / 0.3048;
+            double[] h = MavF16NescTables.AltPtsFt;
+            if (altitudeFt > h[h.Length - 1])
+            {
+                reason = "the spawn altitude " + altitudeFt.ToString("F0") + " ft is above the NESC thrust tables";
+                return false;
+            }
+
+            if (trueAirspeedMps <= 0f)
+            {
+                reason = "the spawn airspeed is not positive";
+                return false;
+            }
+
+            MavAtmosphereSample atmosphere = MavAtmosphereModel.Sample(altitudeM);
+            float mach = trueAirspeedMps / Mathf.Max(1f, atmosphere.speedOfSoundMps);
+            if (mach > GameSpawnMaxMach)
+            {
+                reason = "the spawn Mach " + mach.ToString("F3") + " is above " + GameSpawnMaxMach.ToString("F2")
+                    + " (the Mach governor's fade start; the model has no Mach effects)";
+                return false;
+            }
+
+            reason = "OK (Mach " + mach.ToString("F3") + ")";
+            return true;
+        }
+
+        private static bool IsUsableForSpawnCore(MavTrimResult trim, out string reason)
+        {
             if (trim.status != MavTrimStatus.Converged || !trim.converged)
             {
                 reason = "trim did not converge cleanly (" + trim.status + ")";

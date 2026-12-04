@@ -10,7 +10,10 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
         Keyboard = 0,
 
         /// <summary>A scripted source (<see cref="MavManualPilotCommandSource"/>), declared operational - tests.</summary>
-        Scripted = 1
+        Scripted = 1,
+
+        /// <summary>The game's mouse aim with key override (<see cref="MavF16NescMouseAimPilotCommandSource"/>).</summary>
+        MouseAim = 2
     }
 
     /// <summary>
@@ -46,6 +49,14 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
 
         [Tooltip("Heading at the start, degrees (0 = Unity +Z).")]
         public float startHeadingDeg = 0f;
+
+        [Tooltip("Off: start at the NESC case-11 condition (the default, unchanged). On: start straight and level at the altitude and true airspeed below, refused unless inside the game spawn envelope.")]
+        public bool useConfiguredStartCondition;
+        public float startAltitudeM = MavF16NescTrimReference.Case11AltitudeM;
+        public float startTrueAirspeedMps = MavF16NescTrimReference.Case11TrueAirspeedMps;
+
+        [Tooltip("Render-only pose follower carrying the visual and camera; snapped to the physics pose when the start succeeds.")]
+        public MavF16NescRenderPoseFollower renderFollower;
 
         [Header("Wired Stack (filled by EnsureStack)")]
         public Rigidbody body3d;
@@ -140,6 +151,13 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
             law.enabled = true;
             actuator.sixDoFBody = body;
 
+            MavF16NescMouseAimPilotCommandSource mouseSource = commandSource as MavF16NescMouseAimPilotCommandSource;
+            if (mouseSource != null)
+            {
+                mouseSource.body = body;
+                mouseSource.law = law;
+            }
+
             body.ApplyConfiguredProfile(true);
             body.NotifyOwnershipChanged();
         }
@@ -156,16 +174,30 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
             if (body == null)
                 EnsureStack();
 
-            debugSpawnTrim = MavF16NescTrimReference.SolveSpawnTrim();
             string reason;
+            float altitudeM = MavF16NescTrimReference.Case11AltitudeM;
+            float tasMps = MavF16NescTrimReference.Case11TrueAirspeedMps;
+            if (useConfiguredStartCondition)
+            {
+                if (!MavF16NescTrimReference.IsInsideGameSpawnEnvelope(startAltitudeM, startTrueAirspeedMps, out reason))
+                    return Fail("start condition refused: " + reason);
+                altitudeM = startAltitudeM;
+                tasMps = startTrueAirspeedMps;
+                debugSpawnTrim = MavF16NescTrimReference.SolveSpawnTrim(altitudeM, tasMps);
+            }
+            else
+            {
+                debugSpawnTrim = MavF16NescTrimReference.SolveSpawnTrim();
+            }
+
             if (!MavF16NescTrimReference.IsUsableForSpawn(debugSpawnTrim, out reason))
                 return Fail("spawn trim refused: " + reason);
 
             float thetaDeg = debugSpawnTrim.pitchAttitudeDeg;
             Quaternion attitude = Quaternion.Euler(-thetaDeg, startHeadingDeg, 0f);
             Vector3 heading = Quaternion.Euler(0f, startHeadingDeg, 0f) * Vector3.forward;
-            Vector3 startPosition = new Vector3(transform.position.x, MavF16NescTrimReference.Case11AltitudeM, transform.position.z);
-            Vector3 startVelocityMps = heading * MavF16NescTrimReference.Case11TrueAirspeedMps;
+            Vector3 startPosition = new Vector3(transform.position.x, altitudeM, transform.position.z);
+            Vector3 startVelocityMps = heading * tasMps;
 
             if (!body.TryApplyInitialKinematicState(startPosition, attitude, startVelocityMps, Vector3.zero, out reason))
                 return Fail(reason);
@@ -189,7 +221,15 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
                 return Fail(reason);
 
             debugStartSucceeded = true;
-            debugStartStatus = "STARTED at the NESC case-11 trim (alpha " + debugSpawnTrim.alphaDeg.ToString("F2")
+            if (renderFollower != null)
+            {
+                if (renderFollower.physicsTarget == null)
+                    renderFollower.physicsTarget = transform;
+                renderFollower.Snap();
+            }
+
+            debugStartStatus = "STARTED at the " + (useConfiguredStartCondition ? "configured" : "NESC case-11") + " trim ("
+                + altitudeM.ToString("F0") + " m, " + tasMps.ToString("F1") + " m/s; alpha " + debugSpawnTrim.alphaDeg.ToString("F2")
                 + " deg, elevator " + debugSpawnTrim.elevatorDeg.ToString("F2") + " deg, throttle "
                 + trimThrottle.ToString("F3") + "); " + MavF16NescPilotIdentity.ConfigurationId + " is the sole live owner";
             return true;
@@ -204,6 +244,10 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
             MavManualPilotCommandSource scripted = commandSource as MavManualPilotCommandSource;
             if (scripted != null)
                 scripted.command.throttle01 = throttle01;
+
+            MavF16NescMouseAimPilotCommandSource mouse = commandSource as MavF16NescMouseAimPilotCommandSource;
+            if (mouse != null)
+                mouse.leverPercent = MavF16NescThrottleLever.FromThrottle01(throttle01);
         }
 
         private bool Fail(string reason)
@@ -215,15 +259,30 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
 
         private MavPilotCommandSourceBase ResolveCommandSource()
         {
+            MavPilotCommandSourceBase chosen;
             if (commandSourceKind == MavF16NescCommandSourceKind.Scripted)
             {
                 MavManualPilotCommandSource scripted = Get<MavManualPilotCommandSource>();
                 scripted.treatAsOperationalSource = true;
                 scripted.commandAvailable = true;
-                return scripted;
+                chosen = scripted;
+            }
+            else if (commandSourceKind == MavF16NescCommandSourceKind.MouseAim)
+            {
+                MavF16NescMouseAimPilotCommandSource mouse = Get<MavF16NescMouseAimPilotCommandSource>();
+                chosen = mouse;
+            }
+            else
+            {
+                chosen = Get<MavKeyboardPilotCommandSource>();
             }
 
-            return Get<MavKeyboardPilotCommandSource>();
+            // Exactly one enabled source on the aircraft: any other (e.g. a prefab's keyboard source) is disabled.
+            MavPilotCommandSourceBase[] all = GetComponents<MavPilotCommandSourceBase>();
+            for (int i = 0; i < all.Length; i++)
+                if (all[i] != null)
+                    all[i].enabled = all[i] == chosen;
+            return chosen;
         }
 
         private T Get<T>() where T : Component

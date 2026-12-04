@@ -105,8 +105,17 @@ namespace MaverickFresh.FlightDynamics.EditorTools
                 MavF16NescPilotHud hud = root.AddComponent<MavF16NescPilotHud>();
                 hud.rig = rig;
 
-                string visualStatus = BuildVisual(root.transform);
-                BuildCamera(root.transform);
+                // The visual and the chase camera ride a render-only pose, never the 50 Hz physics root: a camera
+                // rigidly parented to the uninterpolated physics body makes the whole view judder.
+                GameObject renderPose = new GameObject("Render Pose (interpolated visual + camera)");
+                renderPose.transform.SetParent(root.transform, false);
+                MavF16NescRenderPoseFollower follower = renderPose.AddComponent<MavF16NescRenderPoseFollower>();
+                follower.physicsTarget = root.transform;
+                follower.detachOnAwake = true;
+                rig.renderFollower = follower;
+
+                string visualStatus = BuildVisual(renderPose.transform);
+                BuildCamera(renderPose.transform);
 
                 bool saved;
                 PrefabUtility.SaveAsPrefabAsset(root, PrefabPath, out saved);
@@ -159,15 +168,14 @@ namespace MaverickFresh.FlightDynamics.EditorTools
         private static string BuildVisual(Transform parent)
         {
             GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(VisualSourcePath);
-            GameObject visual;
-            string label;
             if (source != null)
             {
-                visual = Object.Instantiate(source);
-                visual.name = "Visual (F16.prefab copy, no collider)";
-                label = "copy of " + VisualSourcePath;
+                MavF16NescVisualMapping.AttachCopy(source, parent, "Visual (F16.prefab copy, no collider)");
+                return "copy of " + VisualSourcePath + ", bounds centre at the CG origin (asset mapping, not measured), under the render pose";
             }
-            else
+
+            GameObject visual;
+            string label;
             {
                 visual = new GameObject("Visual (primitive shapes, no collider)");
                 Part(visual.transform, "Fuselage", Vector3.zero, new Vector3(1.6f, 1.6f, 15f));
