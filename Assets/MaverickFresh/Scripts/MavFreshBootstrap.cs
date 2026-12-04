@@ -97,6 +97,10 @@ namespace MaverickFresh
 
         private void Awake()
         {
+            // F-16C in Mav_InGame flies the NESC six-DoF F-16 instead; the legacy stack is then never built.
+            if (MavF16NescGameEntry.TryTakeOver(this))
+                return;
+
             if (setupOnAwake)
                 SetupFreshMouseFlight();
         }
