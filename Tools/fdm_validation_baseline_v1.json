@@ -31,7 +31,7 @@
   "expected_python_surface_count": 3,
   "enumeration_scope": "AUTHORITY_AND_HEAD",
   "enumeration_note": "The runner enumerates the declared roots at the authority commit AND at the checkout HEAD. The authority enumeration is a subset check - everything frozen there must still be listed - while the HEAD enumeration is exact, so a C# surface added to an authority root after the authority commit is a hard failure until it is listed here. Post-authority additions cannot be invisible.",
-  "expected_head_cs_surface_count": 87
+  "expected_head_cs_surface_count": 91
  },
  "implementation_paths": [
   "Tools/run_fdm_validation.ps1",
@@ -1110,12 +1110,56 @@
   {
    "id": "f16_nesc_pilot_prefab_builder",
    "path": "Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescPilotPrefabBuilder.cs",
-   "git_blob": "0c8679b268b9ead76806dd6db2edd4556a0818b4",
+   "git_blob": "0c305c7087ae513dcf7d9428c7fb4455db4c3873",
    "pinned_at": "HEAD",
    "classification": "EXCLUDED_WITH_REASON",
    "role": "NESC F-16 pilot prefab and flight-scene builder",
    "counted": false,
    "reason": "post-authority F-16 NESC pilot-controlled V1 NESC F-16 pilot prefab and flight-scene builder; editor asset builder, not a test; outside the frozen Baseline v1 counted set, so not counted and the totals are unchanged",
+   "execution_mode": "EXCLUDED"
+  },
+  {
+   "id": "f16_nesc_game_integration_validation",
+   "path": "Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavF16NescGameIntegrationValidation.cs",
+   "git_blob": "e44cae27ef681542586446a9c40e2a8dd9a008ff",
+   "pinned_at": "HEAD",
+   "classification": "EXCLUDED_WITH_REASON",
+   "role": "edit-mode suite for the NESC F-16 game integration (takeover decision, lever, mouse mapping, spawn trim, prefab structure)",
+   "counted": false,
+   "reason": "post-authority F-16 NESC game integration V1 edit-mode suite for the NESC F-16 game integration (takeover decision, lever, mouse mapping, spawn trim, prefab structure); outside the frozen Baseline v1 counted set, so not counted and the totals are unchanged",
+   "execution_mode": "EXCLUDED"
+  },
+  {
+   "id": "f16_nesc_game_scene_runner",
+   "path": "Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavF16NescGameSceneValidationRunner.cs",
+   "git_blob": "70e0269a30deb9bc06eeb9998755630569afbc7c",
+   "pinned_at": "HEAD",
+   "classification": "EXCLUDED_WITH_REASON",
+   "role": "Play Mode runner that loads Mav_InGame with the F-16C and the legacy aircraft",
+   "counted": false,
+   "reason": "post-authority F-16 NESC game integration V1 Play Mode runner that loads Mav_InGame with the F-16C and the legacy aircraft; Play Mode runner (own driver, not the batch adapter); outside the frozen Baseline v1 counted set, so not counted and the totals are unchanged",
+   "execution_mode": "EXCLUDED"
+  },
+  {
+   "id": "f16_nesc_game_scene_driver",
+   "path": "Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescGameSceneValidation.cs",
+   "git_blob": "a49b275818c6251ad0dad7a6048a325f2ad4cfed",
+   "pinned_at": "HEAD",
+   "classification": "EXCLUDED_WITH_REASON",
+   "role": "Play Mode driver of the game-scene runner (-f16ngOut)",
+   "counted": false,
+   "reason": "post-authority F-16 NESC game integration V1 Play Mode driver of the game-scene runner (-f16ngOut); editor driver; outside the frozen Baseline v1 counted set, so not counted and the totals are unchanged",
+   "execution_mode": "EXCLUDED"
+  },
+  {
+   "id": "f16_nesc_game_integration_menu",
+   "path": "Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescGameIntegrationValidationMenu.cs",
+   "git_blob": "8c58d2384b3f99a44b2ceb9eee4e78a6a9ee2602",
+   "pinned_at": "HEAD",
+   "classification": "EXCLUDED_WITH_REASON",
+   "role": "menu entry for the game-integration edit-mode suite",
+   "counted": false,
+   "reason": "post-authority F-16 NESC game integration V1 menu entry for the game-integration edit-mode suite; editor menu wrapper; outside the frozen Baseline v1 counted set, so not counted and the totals are unchanged",
    "execution_mode": "EXCLUDED"
   }
  ],

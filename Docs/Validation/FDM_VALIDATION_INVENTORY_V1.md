@@ -214,3 +214,16 @@ The NESC-configuration pilot-controlled F-16 (`F16_NESC_S119_PILOT_CONTROLLED_V1
 | 88 | `f16_nesc_pilot_flight_driver` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescPilotFlightValidation.cs` — NESC F-16 pilot Play Mode flight-test driver (-f16npOut) |
 | 89 | `f16_nesc_pilot_validation_menu` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescPilotValidationMenu.cs` — menu entry for the NESC F-16 pilot edit-mode suite |
 | 90 | `f16_nesc_pilot_prefab_builder` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescPilotPrefabBuilder.cs` — NESC F-16 pilot prefab and flight-scene builder |
+
+## Post-authority additions: F-16 NESC game integration V1
+
+The NESC F-16 game-scene integration (`Docs/Reference/F16_NESC_GAME_INTEGRATION_V1.md`) adds **4 C# files** in the inventoried roots (an edit-mode suite, a Play Mode runner and its driver, a menu wrapper) and edits the prefab builder (re-pinned). Its runtime code lives in `FlightDynamics/F16Nesc/` and `Scripts/Game/F16Nesc/`, outside the inventoried roots.
+
+`expected_head_cs_surface_count` goes from 87 to 91. Same convention: `EXCLUDED_WITH_REASON`, not counted, `pinned_at: HEAD`. The counted set, the totals and the authority commit are unchanged.
+
+| # | ID | Classification | Counted | Source cardinality | Path / role |
+|---:|---|---|:---:|---:|---|
+| 91 | `f16_nesc_game_integration_validation` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavF16NescGameIntegrationValidation.cs` — edit-mode suite for the NESC F-16 game integration (takeover decision, lever, mouse mapping, spawn trim, prefab structure) |
+| 92 | `f16_nesc_game_scene_runner` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavF16NescGameSceneValidationRunner.cs` — Play Mode runner that loads Mav_InGame with the F-16C and the legacy aircraft |
+| 93 | `f16_nesc_game_scene_driver` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescGameSceneValidation.cs` — Play Mode driver of the game-scene runner (-f16ngOut) |
+| 94 | `f16_nesc_game_integration_menu` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescGameIntegrationValidationMenu.cs` — menu entry for the game-integration edit-mode suite |
