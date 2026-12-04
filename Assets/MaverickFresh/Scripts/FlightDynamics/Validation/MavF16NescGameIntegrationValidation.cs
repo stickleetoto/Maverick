@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using UnityEditor;
 using UnityEngine;
 using MaverickFresh.FlightDynamics.F16;
 using MaverickFresh.FlightDynamics.F16Nesc;
@@ -26,6 +25,13 @@ namespace MaverickFresh.FlightDynamics.Validation
     {
         private static int passed, failed;
         private static StringBuilder report;
+
+        /// <summary>
+        /// Loads the standalone NESC prefab for [G9]. Set by the editor-only
+        /// <c>MavF16NescGameIntegrationValidationMenu</c> ([InitializeOnLoad]), so this runtime-assembly file never
+        /// references UnityEditor (Baseline v1 U-003g checks the compiled runtime assembly for that).
+        /// </summary>
+        public static Func<GameObject> PrefabLoader;
 
         public static string RunAll(out int passedCount, out int failedCount)
         {
@@ -297,7 +303,7 @@ namespace MaverickFresh.FlightDynamics.Validation
         {
             report.AppendLine();
             report.AppendLine("[G9] Standalone prefab structure (judder fix)");
-            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/MaverickFresh/Prefabs/F16Nesc/F16_NescPilotControlled_V1.prefab");
+            GameObject prefab = PrefabLoader != null ? PrefabLoader() : null;
             if (prefab == null)
             {
                 Check(false, "G9", "the NESC prefab was not found");
