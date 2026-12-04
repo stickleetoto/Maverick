@@ -87,8 +87,6 @@ The visual and the camera now sit under a `Render Pose` child that detaches on A
 
 ## 4. Validation
 
-(Results are recorded in §6 after the run.)
-
 **Edit mode: `MavF16NescGameIntegrationValidation`**
 
 | Check | What it verifies |
@@ -126,4 +124,49 @@ The visual and the camera now sit under a `Render Pose` child that detaches on A
 
 ## 6. Results
 
-(Filled in after the run.)
+Unity 6000.3.16f1. Regressions ran in a throwaway worktree at `cb31170`.
+
+### 6.1 New suites
+
+| Suite | Result |
+|---|---|
+| Edit mode `MavF16NescGameIntegrationValidation` | **32 / 0** |
+| Play Mode `MavF16NescGameSceneValidationRunner` (real `Mav_InGame`) | **27 / 0** |
+
+**Key numbers:**
+
+| Check | Result |
+|---|---|
+| Spawn | 1 500 m, 165 m/s; α 2.38°, elevator −3.09°, throttle 0.123 |
+| Judder at 144 fps | the render pose's speed matches the physics speed on every frame (worst 0.005 %, 0 of 288 frames over 5 %); the raw 50 Hz pose deviates 188 % |
+| Level flight path, 10 s | Δh 0.03 m, Mach 0.493 |
+| Aim 10° up | 2.36 g |
+| Aim 30° right | 84° bank |
+| W override | 2.31 g |
+| Lever 105 % | HUD shows AB, throttle 0.75 |
+| Radar | the target 4 km ahead is tracked and locked by the existing lock authority, and the lock line is on the HUD |
+| Dive at 110 % lever | peak Mach 0.602; the governor limits throttle and the HUD warns |
+| Legacy path | F-22A and no selection (with the F-16C still stored) keep the legacy stack, owner Legacy, and no NESC objects |
+
+**Run history.** The first runs failed on test mistakes. No flight value changed.
+
+| What went wrong | Cause | Fix |
+|---|---|---|
+| Aim drifted to the corner | in batch mode there is no cursor, so it reads (0, 0) and aimed down-left before the test injected an aim | the test now holds an aim from the first frame |
+| "Hands-off" lost height | the test aimed the nose at the horizon, which holds a descending path of about −α | aim the flight path level instead |
+| No radar lock | the radar keeps time on the real clock and the lock on the game clock, and batch frames run faster than real time | the radar section runs at real-time frame pacing |
+| Test target not lockable | it had no Rigidbody, so the radar grades it Tracked only with one | added a kinematic Rigidbody, as real aircraft have |
+| Judder | only the first frame after the spawn | the measurement starts after a 1-second warm-up |
+| Follower | none of the above, but the follower was hardened anyway | if the fixed clock runs ahead of the frame clock, it renders the previous segment instead of freezing |
+| Baseline v1 1 584/1 (U-003g) | the new edit-mode suite referenced `UnityEditor` from the runtime assembly | the prefab loader is injected from the editor-only menu class |
+
+### 6.2 Regressions (all unchanged)
+
+| Set | Result |
+|---|---|
+| Official Baseline v1 gate (91 HEAD `.cs` surfaces) | **PASS: 1 585 / 0**, physics delta NONE |
+| 17 frozen F-15 suites | 757 / 0 |
+| F-15 pilot V1 / V2, headless / Play Mode | 49 / 0, 31 / 0 / 54 / 0, 57 / 0 |
+| F-15 research closeout | 39 / 0, byte-identical to the committed report |
+| NASA R1 | brick 83 / 0; F-16 37 / 1 (D-F3, kept on purpose) |
+| NESC pilot suites | 56 / 0; flight test 39 / 0 with the same numbers as before the prefab change |
