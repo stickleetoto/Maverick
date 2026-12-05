@@ -84,12 +84,27 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
             get { return MavF16NescPilotIdentity.ConfigurationId; }
         }
 
+        /// <summary>
+        /// The body's aerodynamics are the NESC F-16 model on this aircraft: the NESC model itself, or the game's wrapper
+        /// (<see cref="MavF16NescGameAeroModel"/>), which is that same NESC model plus provisional increments above Mach 0.6
+        /// and is accepted only when the NESC model it wraps sits on the same aircraft.
+        /// </summary>
+        public static bool IsNescAerodynamics(MavSixDoFBody body)
+        {
+            if (body == null || body.aerodynamicModel == null || body.aerodynamicModel.gameObject != body.gameObject)
+                return false;
+            if (body.aerodynamicModel is MavF16NescAeroModel)
+                return true;
+            MavF16NescGameAeroModel game = body.aerodynamicModel as MavF16NescGameAeroModel;
+            return game != null && game.nesc != null && game.nesc.gameObject == body.gameObject;
+        }
+
         public bool TryGrantResearchOwnership(MavSixDoFBody body, out string reason)
         {
             if (!MavF16NescPilotAuthority.TryGrant(body, out reason))
                 return false;
 
-            if (!(body.aerodynamicModel is MavF16NescAeroModel) || body.aerodynamicModel.gameObject != body.gameObject)
+            if (!IsNescAerodynamics(body))
             {
                 reason = "the aerodynamic model is not the NESC F-16 model on the aircraft";
                 return false;

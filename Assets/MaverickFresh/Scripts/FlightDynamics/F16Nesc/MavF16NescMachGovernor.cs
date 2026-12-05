@@ -26,6 +26,9 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
         [Tooltip("Largest nose-up pitch command the governor may impose (stick fraction).")]
         public float maxOverspeedPitch;
 
+        [Tooltip("Mach above which the aircraft is beyond its model. 0: the NESC model's own Mach 0.6.")]
+        public float modelMachLimit;
+
         public static MavF16NescMachGovernorSettings V1()
         {
             return new MavF16NescMachGovernorSettings
@@ -35,6 +38,23 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
                 overspeedMach = 0.60f,
                 overspeedPitchPerMach = 15f,
                 maxOverspeedPitch = 0.3f
+            };
+        }
+
+        /// <summary>
+        /// The game's governor with the PROVISIONAL Mach model: the aircraft may fly to about Mach 2 (the USAF fact sheet's
+        /// "Mach 2 at altitude"); above that the same throttle fade and nose-up demand keep it inside the provisional model.
+        /// </summary>
+        public static MavF16NescMachGovernorSettings ProvisionalSupersonic()
+        {
+            return new MavF16NescMachGovernorSettings
+            {
+                throttleFadeStartMach = 1.95f,
+                throttleIdleMach = 2.05f,
+                overspeedMach = 2.05f,
+                overspeedPitchPerMach = 3f,
+                maxOverspeedPitch = 0.3f,
+                modelMachLimit = 2.1f
             };
         }
     }
@@ -91,7 +111,7 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
                 debug.pitchRaised = true;
             }
 
-            debug.beyondModelMach = m > MavF16NescPilotIdentity.ModelMachLimit;
+            debug.beyondModelMach = m > (s.modelMachLimit > 0f ? s.modelMachLimit : MavF16NescPilotIdentity.ModelMachLimit);
             return c;
         }
 

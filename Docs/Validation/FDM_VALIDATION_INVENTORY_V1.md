@@ -227,3 +227,15 @@ The NESC F-16 game-scene integration (`Docs/Reference/F16_NESC_GAME_INTEGRATION_
 | 92 | `f16_nesc_game_scene_runner` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavF16NescGameSceneValidationRunner.cs` — Play Mode runner that loads Mav_InGame with the F-16C and the legacy aircraft |
 | 93 | `f16_nesc_game_scene_driver` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescGameSceneValidation.cs` — Play Mode driver of the game-scene runner (-f16ngOut) |
 | 94 | `f16_nesc_game_integration_menu` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16NescGameIntegrationValidationMenu.cs` — menu entry for the game-integration edit-mode suite |
+
+## Post-authority additions: F-16 War-Thunder-style simulation layers V1
+
+The simulation layers (`Docs/Reference/F16_WT_SIM_LAYERS_V1.md`) add **3 C# files** in the inventoried roots (an edit-mode suite, a Play Mode runner and its driver) and edit the game-scene runner (re-pinned). Runtime code lives in `FlightDynamics/Sim/`, `FlightDynamics/F16Nesc/`, `FlightDynamics/Core/` and `Scripts/Game/F16Nesc/`, outside the inventoried roots.
+
+`expected_head_cs_surface_count` goes from 91 to 94. Same convention: `EXCLUDED_WITH_REASON`, not counted, `pinned_at: HEAD`. The counted set, the totals and the authority commit are unchanged.
+
+| # | ID | Classification | Counted | Source cardinality | Path / role |
+|---:|---|---|:---:|---:|---|
+| 95 | `f16_wt_sim_validation` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavF16WtSimValidation.cs` — edit-mode suite for the simulation layers (pilot G, instructor, structure, air data, provisional Mach, ground law, gear, ground load channel, weapons math) |
+| 96 | `f16_wt_sim_scene_runner` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavF16WtSimSceneValidationRunner.cs` — Play Mode runner that flies the simulation layers in Mav_InGame (air and runway starts) |
+| 97 | `f16_wt_sim_scene_driver` | `EXCLUDED_WITH_REASON` | no | — | `Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16WtSimSceneValidation.cs` — Play Mode driver of the simulation-layer runner (-f16wtOut) |

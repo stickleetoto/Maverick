@@ -91,6 +91,25 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
         [Min(0f)] public float throttleLeverRatePercentPerSec = 35f;
         [Min(0f)] public float throttleLeverPercentPerWheelNotch = 5f;
 
+        [Header("Instructor (MAVERICK game assists; I toggles the protections)")]
+        public MavF16NescInstructorSettings instructor = MavF16NescInstructorSettings.V1();
+        public bool instructorProtections = true;
+        public KeyCode instructorToggleKey = KeyCode.I;
+        [Tooltip("Pilot G tolerance and airframe limits; a G-LOC'd pilot flies hands-off. Optional.")]
+        public MavF16NescPilotState pilot;
+
+        [Header("Ground handling (with a landing gear)")]
+        public MavF16NescLandingGear landingGear;
+        public KeyCode gearToggleKey = KeyCode.G;
+        public KeyCode brakeKey = KeyCode.B;
+        [Tooltip("Mouse elevation, degrees from the nose, for full pitch stick on the ground (rotation).")]
+        [Min(0.5f)] public float groundPitchFullScaleDeg = 8f;
+        [Tooltip("Mouse azimuth, degrees from the nose, for full steering on the ground.")]
+        [Min(0.5f)] public float groundSteerFullScaleDeg = 20f;
+        [Tooltip("Parking brake: held until the lever is advanced past this percentage.")]
+        public bool parkingBrake;
+        public float parkingBrakeReleaseLeverPercent = 15f;
+
         [Header("Throttle lever, % (0 idle, 100 MIL, 110 MAX)")]
         [Range(0f, 110f)] public float leverPercent = 100f;
 
@@ -99,11 +118,23 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
         public Vector3 injectedAimWorldPoint;
         public bool injectKeys;
         public float injectedPitchKeyAxis, injectedRollKeyAxis, injectedYawKeyAxis;
+        public float injectedBrake01;
 
         [Header("Debug")]
         public MavPilotCommand debugMouseCommand;
         public MavPilotCommand debugCommand;
         public Vector3 debugKeyWeights;
+        public bool debugGroundMode;
+        public bool debugLiftVectorSteering;
+        public bool debugGroundAvoidance;
+        public float debugTimeToImpactS = float.PositiveInfinity;
+        public float debugAllowedLoadFactorG = 9f;
+        public bool debugGLimited;
+        public bool debugIncapacitated;
+        public float debugBrake01;
+
+        private float heldRollSign;
+        private bool groundAvoidLatched;
 
         private Vector3 keyAxes;      // shaped key axes (pitch, roll, yaw)
         private Vector3 keyWeights;   // per-axis override weight 0..1
@@ -143,6 +174,13 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
         {
             float dt = Mathf.Max(0f, Time.deltaTime);
             StepKeysAndLever(dt);
+            if (!injectKeys)
+            {
+                if (MavFreshInput.GetKeyDown(instructorToggleKey))
+                    instructorProtections = !instructorProtections;
+                if (landingGear != null && MavFreshInput.GetKeyDown(gearToggleKey))
+                    landingGear.ToggleHandle();
+            }
         }
 
         /// <summary>Advances the key axes, the override weights and the throttle lever by <paramref name="dt"/>.</summary>
@@ -185,20 +223,107 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
             float r = Mathf.Max(0f, settings.keyOverrideRatePerSec) * dt;
             keyWeights.x = Mathf.MoveTowards(keyWeights.x, pitchHeld ? 1f : 0f, r);
             keyWeights.y = Mathf.MoveTowards(keyWeights.y, rollHeld ? 1f : 0f, r);
-            // Pedal has no mouse counterpart: the yaw axis is always the key axis.
-            keyWeights.z = 1f;
+            // In the air the pedal has no mouse counterpart (the yaw axis is the key axis); on the wheels the mouse
+            // steers and a held Q/E takes over like the other axes.
+            keyWeights.z = debugGroundMode ? Mathf.MoveTowards(keyWeights.z, yawHeld ? 1f : 0f, r) : 1f;
             debugKeyWeights = keyWeights;
+
+            if (parkingBrake && leverPercent > parkingBrakeReleaseLeverPercent)
+                parkingBrake = false;
+            float brake = injectKeys ? Mathf.Clamp01(injectedBrake01) : (MavFreshInput.GetKey(brakeKey) ? 1f : 0f);
+            debugBrake01 = parkingBrake ? 1f : brake;
+            if (landingGear != null)
+                landingGear.brakeCommand01 = debugBrake01;
         }
 
         public override bool TryGetCommand(out MavPilotCommand command)
         {
+            debugGroundMode = landingGear != null && landingGear.WeightOnWheels;
             MavPilotCommand mouse = ComputeMouseCommand();
             debugMouseCommand = mouse;
             command = Blend(mouse, keyAxes, keyWeights);
+
+            debugIncapacitated = pilot != null && pilot.Incapacitated;
+            if (debugIncapacitated)
+            {
+                // G-LOC: the pilot's hands are off the stick and pedals; the throttle stays where it was.
+                command.pitch = 0f;
+                command.roll = 0f;
+                command.yaw = 0f;
+            }
+
+            ApplyInstructor(ref command);
             command.throttle01 = Throttle01;
             command = command.Clamped();
+            if (landingGear != null)
+                landingGear.steeringCommand01 = command.yaw;
             debugCommand = command;
             return isActiveAndEnabled;
+        }
+
+        /// <summary>The instructor's protections, applied to the final command (mouse or keys) in the air.</summary>
+        private void ApplyInstructor(ref MavPilotCommand command)
+        {
+            debugGroundAvoidance = false;
+            debugGLimited = false;
+            debugTimeToImpactS = float.PositiveInfinity;
+            debugAllowedLoadFactorG = instructor.gProtection ? 9f : float.PositiveInfinity;
+            if (!instructorProtections || debugGroundMode || body == null)
+            {
+                groundAvoidLatched = false;
+                return;
+            }
+
+            MavFlightState s = body.debugState;
+            MavF16ControlLawGains gains = law != null ? law.gains : MavF16ControlLawGains.Default;
+            float neutral = MavF16NescInstructor.NeutralLoadFactor(MavAttitudeMath.SafeCosBank(s.attitude), gains);
+            float bankDeg = BankDeg(body.transform);
+
+            float agl = AboveGroundLevel(body.transform.position);
+            float recovery;
+            bool clearOfRunway = landingGear == null || !landingGear.AnyWheelNearGround;
+            bool needed = MavF16NescInstructor.GroundAvoidanceNeeded(agl, s.worldVelocityMps.y, s.trueAirspeedMps, bankDeg, instructor, out debugTimeToImpactS, out recovery);
+            // Once a recovery starts it is held until the aircraft is actually climbing with the wings near level, so a
+            // mouse still aimed at the ground cannot push it back down half-way through.
+            if (!instructor.groundAvoidance || debugIncapacitated || !clearOfRunway)
+                groundAvoidLatched = false;
+            else if (needed)
+                groundAvoidLatched = true;
+            else if (groundAvoidLatched && s.worldVelocityMps.y > 5f && Mathf.Abs(bankDeg) < 30f)
+                groundAvoidLatched = false;
+
+            if (groundAvoidLatched)
+            {
+                float p, r;
+                MavF16NescInstructor.GroundAvoidanceCommand(bankDeg, neutral, gains, instructor, out p, out r);
+                command.pitch = p;
+                command.roll = r;
+                debugGroundAvoidance = true;
+            }
+
+            if (instructor.gProtection && pilot != null && pilot.gEffectsEnabled)
+            {
+                debugAllowedLoadFactorG = MavF16NescInstructor.ProtectedLoadFactor(pilot.Reserve01, pilot.SustainableG,
+                    gains.commandedLoadFactorAtFullAftStickG, instructor);
+                float cap = MavF16NescInstructor.StickForLoadFactor(debugAllowedLoadFactorG, neutral, gains);
+                if (command.pitch > cap)
+                {
+                    command.pitch = cap;
+                    debugGLimited = true;
+                }
+            }
+        }
+
+        /// <summary>Bank angle, degrees, -180..180, right wing down positive.</summary>
+        public static float BankDeg(Transform t)
+        {
+            return Mathf.Atan2(-t.right.y, t.up.y) * Mathf.Rad2Deg;
+        }
+
+        /// <summary>Height above the static ground below (aircraft colliders are skipped).</summary>
+        public static float AboveGroundLevel(Vector3 position)
+        {
+            return MaverickFresh.FlightDynamics.Sim.MavGroundProbe.AboveGroundLevel(position);
         }
 
         private MavPilotCommand ComputeMouseCommand()
@@ -220,7 +345,50 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
             float cosBank = MavAttitudeMath.SafeCosBank(s.attitude);
 
             MavF16ControlLawGains gains = law != null ? law.gains : MavF16ControlLawGains.Default;
-            return MouseCommand(local, rightWingWorld.y, speed, cosBank, gains, settings);
+            if (debugGroundMode)
+                return GroundCommand(local, groundPitchFullScaleDeg, groundSteerFullScaleDeg);
+
+            MavPilotCommand c = MouseCommand(local, rightWingWorld.y, speed, cosBank, gains, settings);
+            debugLiftVectorSteering = false;
+            if (local.sqrMagnitude > 1e-6f)
+            {
+                Vector3 d = local.normalized;
+                float offAxisDeg = Mathf.Acos(Mathf.Clamp(d.z, -1f, 1f)) * Mathf.Rad2Deg;
+                float w = Mathf.InverseLerp(instructor.liftVectorBlendStartDeg, instructor.liftVectorBlendEndDeg, offAxisDeg);
+                if (w > 0f)
+                {
+                    float pullWeight;
+                    float roll = MavF16NescInstructor.LiftVectorRoll(d, ref heldRollSign, instructor, out pullWeight);
+                    float fullPull = PitchStick(Vector3.up, speed, cosBank, gains, settings);
+                    c.roll = Mathf.Lerp(c.roll, roll, w);
+                    c.pitch = Mathf.Lerp(c.pitch, fullPull * pullWeight, w);
+                    debugLiftVectorSteering = true;
+                }
+                else
+                {
+                    heldRollSign = 0f;
+                }
+            }
+
+            return c;
+        }
+
+        /// <summary>
+        /// On the wheels: mouse elevation gives a direct pitch stick (rotation), mouse azimuth steers (nosewheel and
+        /// rudder through the pedal axis), ailerons neutral.
+        /// </summary>
+        public static MavPilotCommand GroundCommand(Vector3 aimLocal, float pitchFullScaleDeg, float steerFullScaleDeg)
+        {
+            MavPilotCommand c = MavPilotCommand.Neutral;
+            if (aimLocal.sqrMagnitude < 1e-6f || float.IsNaN(aimLocal.x))
+                return c;
+            Vector3 d = aimLocal.normalized;
+            float elevationDeg = Mathf.Atan2(d.y, Mathf.Max(1e-4f, new Vector2(d.x, d.z).magnitude)) * Mathf.Rad2Deg;
+            float azimuthDeg = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg;
+            c.pitch = Mathf.Clamp(elevationDeg / Mathf.Max(0.5f, pitchFullScaleDeg), -1f, 1f);
+            c.roll = 0f;
+            c.yaw = Mathf.Clamp(azimuthDeg / Mathf.Max(0.5f, steerFullScaleDeg), -1f, 1f);
+            return c;
         }
 
         /// <summary>

@@ -71,6 +71,8 @@ namespace MaverickFresh.FlightDynamics
         [Header("Physics Models")]
         public MavAerodynamicModelBase aerodynamicModel;
         public MavPropulsionModelBase propulsionModel;
+        [Tooltip("Optional ground reaction (landing gear). None: the aircraft has no ground contact, exactly as before.")]
+        public MavGroundReactionModelBase groundReactionModel;
         public MavMassProperties massProperties = new MavMassProperties();
 
         [Header("Control Path")]
@@ -330,6 +332,11 @@ namespace MaverickFresh.FlightDynamics
 
                 debugLoadSet.AddPropulsive(propulsive);
             }
+
+            // GROUND REACTION, when a landing-gear model is assigned: struts and tyres, summed into the same load set
+            // and applied through the same single application. Without a model nothing is added.
+            if (groundReactionModel != null && groundReactionModel.isActiveAndEnabled)
+                debugLoadSet.AddGroundReaction(groundReactionModel.Evaluate(debugState, fixedDeltaTime));
 
             // GRAVITY, when - and only when - the environment owns it through the load set. It
             // leaves through the same single application as everything else; Unity's own gravity is
