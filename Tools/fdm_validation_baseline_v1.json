@@ -31,7 +31,7 @@
   "expected_python_surface_count": 3,
   "enumeration_scope": "AUTHORITY_AND_HEAD",
   "enumeration_note": "The runner enumerates the declared roots at the authority commit AND at the checkout HEAD. The authority enumeration is a subset check - everything frozen there must still be listed - while the HEAD enumeration is exact, so a C# surface added to an authority root after the authority commit is a hard failure until it is listed here. Post-authority additions cannot be invisible.",
-  "expected_head_cs_surface_count": 91
+  "expected_head_cs_surface_count": 94
  },
  "implementation_paths": [
   "Tools/run_fdm_validation.ps1",
@@ -1132,7 +1132,7 @@
   {
    "id": "f16_nesc_game_scene_runner",
    "path": "Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavF16NescGameSceneValidationRunner.cs",
-   "git_blob": "70e0269a30deb9bc06eeb9998755630569afbc7c",
+   "git_blob": "a9fdd0553739b4d5a53586e3fbe05940968acc3d",
    "pinned_at": "HEAD",
    "classification": "EXCLUDED_WITH_REASON",
    "role": "Play Mode runner that loads Mav_InGame with the F-16C and the legacy aircraft",
@@ -1160,6 +1160,39 @@
    "role": "menu entry for the game-integration edit-mode suite",
    "counted": false,
    "reason": "post-authority F-16 NESC game integration V1 menu entry for the game-integration edit-mode suite; editor menu wrapper; outside the frozen Baseline v1 counted set, so not counted and the totals are unchanged",
+   "execution_mode": "EXCLUDED"
+  },
+  {
+   "id": "f16_wt_sim_validation",
+   "path": "Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavF16WtSimValidation.cs",
+   "git_blob": "f5d89a482bbd363b8a62857188f7c154376ce878",
+   "pinned_at": "HEAD",
+   "classification": "EXCLUDED_WITH_REASON",
+   "role": "edit-mode suite for the simulation layers (pilot G, instructor, structure, air data, provisional Mach, ground law, gear, ground load channel, weapons math)",
+   "counted": false,
+   "reason": "post-authority F-16 War-Thunder-style simulation layers V1 edit-mode suite for the simulation layers (pilot G, instructor, structure, air data, provisional Mach, ground law, gear, ground load channel, weapons math); outside the frozen Baseline v1 counted set, so not counted and the totals are unchanged",
+   "execution_mode": "EXCLUDED"
+  },
+  {
+   "id": "f16_wt_sim_scene_runner",
+   "path": "Assets/MaverickFresh/Scripts/FlightDynamics/Validation/MavF16WtSimSceneValidationRunner.cs",
+   "git_blob": "54a05248d2d2dcbb369c718558e30543d9ff5868",
+   "pinned_at": "HEAD",
+   "classification": "EXCLUDED_WITH_REASON",
+   "role": "Play Mode runner that flies the simulation layers in Mav_InGame (air and runway starts)",
+   "counted": false,
+   "reason": "post-authority F-16 War-Thunder-style simulation layers V1 Play Mode runner that flies the simulation layers in Mav_InGame (air and runway starts); Play Mode runner (own driver, not the batch adapter); outside the frozen Baseline v1 counted set, so not counted and the totals are unchanged",
+   "execution_mode": "EXCLUDED"
+  },
+  {
+   "id": "f16_wt_sim_scene_driver",
+   "path": "Assets/MaverickFresh/Scripts/FlightDynamics/Editor/MavF16WtSimSceneValidation.cs",
+   "git_blob": "06d605430604efc710357fe9ccdd39dcd3ec82d4",
+   "pinned_at": "HEAD",
+   "classification": "EXCLUDED_WITH_REASON",
+   "role": "Play Mode driver of the simulation-layer runner (-f16wtOut)",
+   "counted": false,
+   "reason": "post-authority F-16 War-Thunder-style simulation layers V1 Play Mode driver of the simulation-layer runner (-f16wtOut); editor driver; outside the frozen Baseline v1 counted set, so not counted and the totals are unchanged",
    "execution_mode": "EXCLUDED"
   }
  ],
