@@ -41,6 +41,17 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
             leadingEdgeFlapMaxDeg = 0f
         };
 
+        [Header("Mach gain schedule (with the provisional Mach model; MAVERICK TUNING)")]
+        [Tooltip("Above Mach 0.6 raise the pitch integrator (gain and limit) and compensate the surfaces' lost effectiveness, as the provisional Mach model stiffens the aircraft in pitch. Off: V01's gains at every Mach.")]
+        public bool machGainSchedule;
+        public float debugMachGainFactor = 1f;
+
+        [Header("Ground handling (with a landing gear; MAVERICK TUNING)")]
+        [Tooltip("With weight on the main wheels the g-command law is bypassed: stick and pedals drive the surfaces directly (rotation, steering), and the pitch integrator is held at the surface so lift-off is continuous.")]
+        public MavF16NescLandingGear landingGear;
+        [Range(0f, 1f)] public float groundAileronAuthority = 0.5f;
+        public bool debugGroundLaw;
+
         [Header("Law State / Debug")]
         public MavF16ControlLawState lawState = MavF16ControlLawState.Zero;
         public MavF16ControlLawDebug debugLaw;
@@ -79,6 +90,60 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
             lawState.pitchIntegralDeg = elevatorDeg * Mathf.Sign(gains.surfaceSignElevator);
         }
 
+        /// <summary>
+        /// The Mach gain schedule for the provisional Mach model (MAVERICK_TUNING, not an F-16 FLCS schedule). V01 scales
+        /// its gains with 1/q, which assumes the surface power grows with q at a fixed pitch stiffness; above Mach 0.6 the
+        /// provisional model lowers the surface effectiveness and moves the aerodynamic centre aft, so a pull needs more
+        /// stabilator than V01's integrator can wind in. Between Mach 0.6 and 1.0 the effective integral gain (after V01's
+        /// 1/q scaling) rises to 40 deg per rad/s per s and its limit to 25 deg, and every rate gain is divided by the control effectiveness. Identity at and below Mach 0.6.
+        /// </summary>
+        public static MavF16ControlLawGains MachScheduledGains(MavF16ControlLawGains gains, float mach, float dynamicPressurePa, out float integralFactor)
+        {
+            integralFactor = 1f;
+            if (!(mach > MavF16NescMachEffects.OnsetMach))
+                return gains;
+            float w = Mathf.InverseLerp(MavF16NescMachEffects.OnsetMach, 1.0f, mach);
+            float kc = Mathf.Max(0.2f, MavF16NescMachEffects.ControlEffectiveness(mach));
+            float gainScale = gains.scheduleGainsWithDynamicPressure
+                ? MavControlLawProtections.DynamicPressureGainScale(dynamicPressurePa, gains.referenceDynamicPressurePa, gains.minimumGainScale, gains.maximumGainScale)
+                : 1f;
+            float ki = Mathf.Max(1e-3f, gains.pitchRateIntegralGainDegPerRadSecPerSec * gainScale);
+            float full = Mathf.Clamp(SupersonicIntegralGainDegPerRadSecPerSec / ki, 1f, 100f);
+            MavF16ControlLawGains g = gains;
+            integralFactor = Mathf.Lerp(1f, full, w);
+            g.pitchRateIntegralGainDegPerRadSecPerSec *= integralFactor;
+            g.pitchIntegralLimitDeg = Mathf.Lerp(gains.pitchIntegralLimitDeg, 25f, w);
+            g.pitchRateGainDegPerRadSec /= kc;
+            g.rollRateGainDegPerRadSec /= kc;
+            g.sideslipGainDegPerDeg /= kc;
+            g.yawDamperGainDegPerRadSec /= kc;
+            return g;
+        }
+
+        /// <summary>Effective pitch integral gain (after V01's 1/q scaling) the schedule reaches at Mach 1, deg per rad/s per s.</summary>
+        public const float SupersonicIntegralGainDegPerRadSecPerSec = 40f;
+
+        /// <summary>
+        /// The on-ground law: pitch stick straight to the stabilator (full aft = full trailing-edge-up), roll stick to a
+        /// fraction of the ailerons, pedals to the rudder, in the same sign convention V01 produces. Pure.
+        /// </summary>
+        public static MavControlInput GroundLaw(MavPilotCommand c, MavControlSurfaceLimits limits, MavF16ControlLawGains gains, float aileronAuthority)
+        {
+            MavControlInput input = new MavControlInput();
+            input.throttle01 = Mathf.Clamp01(c.throttle01);
+            // Direction of the stabilator in the law's sign convention, scaled by the travel available that way.
+            float raw = Mathf.Sign(gains.surfaceSignElevator) * Mathf.Clamp(c.pitch, -1f, 1f);
+            input.elevatorDeg = raw < 0f ? raw * Mathf.Abs(limits.elevatorMinDeg) : raw * Mathf.Abs(limits.elevatorMaxDeg);
+            float aileronSpan = Mathf.Min(Mathf.Abs(limits.aileronMinDeg), Mathf.Abs(limits.aileronMaxDeg));
+            input.aileronDeg = Mathf.Sign(gains.surfaceSignAileron) * Mathf.Clamp(c.roll, -1f, 1f) * aileronSpan * Mathf.Clamp01(aileronAuthority);
+            float rudderSpan = Mathf.Min(Mathf.Abs(limits.rudderMinDeg), Mathf.Abs(limits.rudderMaxDeg));
+            input.rudderDeg = Mathf.Sign(gains.surfaceSignRudder) * Mathf.Clamp(c.yaw, -1f, 1f) * rudderSpan;
+            input.elevatorDeg = Mathf.Clamp(input.elevatorDeg, limits.elevatorMinDeg, limits.elevatorMaxDeg);
+            input.aileronDeg = Mathf.Clamp(input.aileronDeg, limits.aileronMinDeg, limits.aileronMaxDeg);
+            input.rudderDeg = Mathf.Clamp(input.rudderDeg, limits.rudderMinDeg, limits.rudderMaxDeg);
+            return input;
+        }
+
         public override MavControlInput Evaluate(
             MavFlightState state,
             MavAtmosphereSample atmosphere,
@@ -93,11 +158,23 @@ namespace MaverickFresh.FlightDynamics.F16Nesc
             if (debugGovernor.beyondModelMach)
                 debugSecondsBeyondModelMach += Mathf.Max(0f, deltaTime);
 
+            debugGroundLaw = landingGear != null && landingGear.WeightOnWheels;
+            if (debugGroundLaw)
+            {
+                MavControlInput ground = GroundLaw(debugGovernedCommand, limits, gains, groundAileronAuthority);
+                PresetTrimElevator(ground.elevatorDeg);
+                return ground;
+            }
+
+            MavF16ControlLawGains scheduled = machGainSchedule ? MachScheduledGains(gains, state.mach, state.dynamicPressurePa, out debugMachGainFactor) : gains;
+            if (!machGainSchedule)
+                debugMachGainFactor = 1f;
+
             return MavF16ControlLawV01.Compute(
                 debugGovernedCommand,
                 state,
                 limits,
-                gains,
+                scheduled,
                 angleOfAttackLimiter,
                 loadFactorLimiter,
                 rollRateLimiter,
