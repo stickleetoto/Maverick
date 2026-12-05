@@ -57,6 +57,9 @@ namespace MaverickFresh.FlightDynamics.Validation
             DontDestroyOnLoad(gameObject);
             savedAircraft = MavGameSession.SelectedAircraft;
             savedHasSelection = MavGameSession.HasSelection;
+            // This suite checks the integration itself: no opponents, and the air start.
+            MavWtCombatScenario.SpawnEnemiesOnStart = false;
+            MavF16NescGameSession.NextStartOnRunway = false;
         }
 
         private void Start()
@@ -120,6 +123,7 @@ namespace MaverickFresh.FlightDynamics.Validation
             }
 
             Time.captureDeltaTime = 0f;
+            MavWtCombatScenario.SpawnEnemiesOnStart = true;
             MavGameSession.SelectedAircraft = savedAircraft;
             MavGameSession.HasSelection = savedHasSelection;
             report.AppendLine();
@@ -217,19 +221,22 @@ namespace MaverickFresh.FlightDynamics.Validation
             // ---------------- radar / lock
             yield return Radar(rig, session, hud);
 
-            // ---------------- Mach governor in a dive
+            // ---------------- Mach in a dive: above Mach 0.6 the game flies the PROVISIONAL Mach model, labelled on the HUD
             source.leverPercent = 110f;
             float peakMach = 0f;
-            bool limited = false, warned = false;
+            bool provisional = false, labelled = false, beyond = false;
             yield return Fly(rig, source, 8f, -20f, 0f, (s) =>
             {
                 peakMach = Mathf.Max(peakMach, s.mach);
-                limited |= rig.law.debugGovernor.throttleLimited;
-                string text = MavF16NescGameHud.Format(hud.Gather());
-                warned |= text.Contains(MavF16NescGameHud.MachLimitText) || text.Contains(MavF16NescGameHud.BeyondModelMachText);
+                beyond |= rig.law.debugGovernor.beyondModelMach;
+                if (s.mach > 0.62f)
+                {
+                    provisional |= rig.gameAero != null && rig.gameAero.debugMachEffectsActive;
+                    labelled |= MavF16NescGameHud.Format(hud.Gather()).Contains(MavF16NescGameHud.ProvisionalMachText);
+                }
             });
-            report.AppendLine("  REPORT dive at 110 % lever: peak Mach " + F(peakMach) + ", governor limited " + limited + ", HUD warned " + warned);
-            Check(limited && warned && peakMach <= 0.65f, "M", "the governor limits throttle above Mach 0.55 and the HUD warns; peak Mach " + F(peakMach) + " <= 0.65");
+            report.AppendLine("  REPORT dive at 110 % lever: peak Mach " + F(peakMach) + ", provisional Mach model active " + provisional + ", HUD labelled " + labelled);
+            Check(peakMach > 0.62f && provisional && labelled && !beyond, "M", "past Mach 0.6 the provisional Mach model takes over and the HUD says so; peak Mach " + F(peakMach) + ", inside the provisional envelope");
             source.leverPercent = savedLever;
 
             Check(!session.groundImpact && rig.ownership.owner == MavFlightPhysicsOwner.F16NescPilotControlled && rig.body.ArmedForLiveFlight, "C",
