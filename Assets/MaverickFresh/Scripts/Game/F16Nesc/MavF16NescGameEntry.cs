@@ -85,6 +85,8 @@ namespace MaverickFresh
 
             public void DestroyAll()
             {
+                GameObject airfield = GameObject.Find(MavWtAirfield.RootName);
+                if (airfield != null) Object.Destroy(airfield);
                 if (airToAir != null) Object.Destroy(airToAir);
                 if (session != null) Object.Destroy(session);
                 if (renderPose != null) Object.Destroy(renderPose);
@@ -107,6 +109,20 @@ namespace MaverickFresh
             rig.startAltitudeM = SpawnAltitudeM;
             rig.startTrueAirspeedMps = SpawnTrueAirspeedMps;
             rig.startHeadingDeg = headingDeg;
+
+            // ---- the War-Thunder-style layers: pilot G and airframe limits, landing gear, provisional Mach model.
+            rig.withPilotState = true;
+            rig.withLandingGear = true;
+            rig.provisionalMachModel = true;
+            rig.startOnRunway = MavF16NescGameSession.NextStartOnRunway;
+            Vector3 airfieldCentre = new Vector3(start.x, 0f, start.z);
+            MavWtAirfield.Build(airfieldCentre, headingDeg);
+            if (rig.startOnRunway)
+            {
+                Vector3 takeOff = MavWtAirfield.TakeOffPoint(airfieldCentre, headingDeg);
+                rig.transform.position = new Vector3(takeOff.x, 50f, takeOff.z);
+            }
+            rig.EnsureStack();
 
             // ---- render pose + visual
             GameObject renderPose = new GameObject(RenderPoseName);
@@ -154,6 +170,9 @@ namespace MaverickFresh
             sessionComponent.source = source;
             MavF16NescGameHud hud = session.AddComponent<MavF16NescGameHud>();
             hud.session = sessionComponent;
+            MavF16NescGEffectsOverlay gEffects = session.AddComponent<MavF16NescGEffectsOverlay>();
+            gEffects.pilot = rig.pilotState;
+            sessionComponent.gEffects = gEffects;
 
             // ---- the legacy player goes out of the way; the NESC aircraft takes its name
             if (legacy != null)
@@ -179,6 +198,63 @@ namespace MaverickFresh
                 sessionComponent.airToAirStatus = "air-to-air not installed: " + e.Message;
                 Debug.LogWarning("[Maverick/F-16 NESC game] " + sessionComponent.airToAirStatus);
             }
+
+            // ---- combat loop: damage, gun, missiles, flares, warnings, opponents (non-critical, like air-to-air)
+            try
+            {
+                InstallCombat(rig, sessionComponent, switcher != null ? switcher.f15Visual : null);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[Maverick/F-16 NESC game] combat loop not installed: " + e.Message);
+            }
+        }
+
+        /// <summary>
+        /// The player's side of the combat loop (damage state, combatant entry, gun, weapons) and the skirmish that brings
+        /// opponents. The physics aircraft gains no collider, renderer or force: weapons are data stepped on their own.
+        /// </summary>
+        private static void InstallCombat(MavF16NescPilotRig rig, MavF16NescGameSession session, GameObject enemyVisual)
+        {
+            GameObject aircraft = rig.gameObject;
+            MavAircraftDamageState damage = aircraft.GetComponent<MavAircraftDamageState>();
+            if (damage == null)
+                damage = aircraft.AddComponent<MavAircraftDamageState>();
+            damage.displayName = "Player F-16";
+            damage.team = 0;
+            damage.maxHealth = 100f;
+            damage.health = 100f;
+            damage.disableOnDestroyed = false;
+
+            MavWtCombatant me = aircraft.AddComponent<MavWtCombatant>();
+            me.isPlayer = true;
+            me.team = 0;
+            me.displayName = "Player F-16";
+            me.hitRadiusM = 5f;
+            me.body = rig.body3d;
+            me.damageReceiver = damage;
+            MavF16NescMouseAimPilotCommandSource source = session.source;
+            me.heatScale = () => source != null && MavF16NescThrottleLever.IsAfterburner(source.leverPercent) ? 2f : 1f;
+
+            MavWtGun gun = aircraft.AddComponent<MavWtGun>();
+            gun.owner = me;
+            gun.frame = aircraft.transform;
+
+            MavWtPlayerWeapons weapons = aircraft.AddComponent<MavWtPlayerWeapons>();
+            weapons.owner = me;
+            weapons.gun = gun;
+            weapons.frame = aircraft.transform;
+            weapons.lockController = session.lockController;
+            weapons.pilot = rig.pilotState;
+
+            MavWtCombatScenario scenario = session.gameObject.AddComponent<MavWtCombatScenario>();
+            scenario.player = me;
+            scenario.enemyVisualSource = enemyVisual;
+
+            session.weapons = weapons;
+            session.playerCombatant = me;
+            session.playerDamage = damage;
+            session.scenario = scenario;
         }
 
         private static void InstallAirToAir(GameObject aircraft, BuiltObjects built)
