@@ -42,6 +42,12 @@ namespace MaverickFresh.FlightDynamics
         [Tooltip("How many times gravity was added this step. Must be 0 or 1, and is always 0 unless the environment owns gravity.")]
         public int gravitationalContributions;
 
+        [Tooltip("Ground reaction (landing gear struts and tyres), in aero body axes. A contact force: part of the specific force an accelerometer feels. Zero for every aircraft without a ground-reaction model.")]
+        public MavGroundReactionLoads groundReaction;
+
+        [Tooltip("How many times a ground reaction was added this step. Must be 0 or 1, and is always 0 without a ground-reaction model.")]
+        public int groundReactionContributions;
+
         [Tooltip("Set once the accumulated total has been handed to the load-application boundary.")]
         public bool applied;
 
@@ -61,6 +67,11 @@ namespace MaverickFresh.FlightDynamics
         public bool HasInertialCorrection
         {
             get { return inertialContributions > 0; }
+        }
+
+        public bool HasGroundReaction
+        {
+            get { return groundReactionContributions > 0; }
         }
 
         public bool HasGravitational
@@ -108,7 +119,8 @@ namespace MaverickFresh.FlightDynamics
                 return aerodynamicContributions <= 1
                        && propulsiveContributions <= 1
                        && inertialContributions <= 1
-                       && gravitationalContributions <= 1;
+                       && gravitationalContributions <= 1
+                       && groundReactionContributions <= 1;
             }
         }
 
@@ -128,6 +140,8 @@ namespace MaverickFresh.FlightDynamics
             inertialContributions = 0;
             gravitationalForceAeroBodyN = Vector3.zero;
             gravitationalContributions = 0;
+            groundReaction = MavGroundReactionLoads.Zero;
+            groundReactionContributions = 0;
             applied = false;
             stepIndex = physicsStepIndex;
         }
@@ -165,6 +179,26 @@ namespace MaverickFresh.FlightDynamics
 
             propulsive = loads;
             propulsiveContributions = 1;
+            totalForceAeroBodyN += loads.forceAeroBodyN;
+            totalMomentAeroBodyNm += loads.momentAeroBodyNm;
+            return true;
+        }
+
+        /// <summary>
+        /// Adds the ground reaction (landing gear). Returns false (and adds nothing) if it was already contributed this
+        /// step or the set was already applied. A contact force, so it joins the specific-force total like aerodynamics
+        /// and thrust; the moment is the sum of r x F over the wheels.
+        /// </summary>
+        public bool AddGroundReaction(MavGroundReactionLoads loads)
+        {
+            if (applied || groundReactionContributions > 0)
+            {
+                groundReactionContributions++;
+                return false;
+            }
+
+            groundReaction = loads;
+            groundReactionContributions = 1;
             totalForceAeroBodyN += loads.forceAeroBodyN;
             totalMomentAeroBodyNm += loads.momentAeroBodyNm;
             return true;
@@ -233,6 +267,7 @@ namespace MaverickFresh.FlightDynamics
                          + ", propulsion=" + propulsiveContributions
                          + ", inertial=" + inertialContributions
                          + (gravitationalContributions > 0 ? ", gravity=" + gravitationalContributions : "")
+                         + (groundReactionContributions > 0 ? ", ground=" + groundReactionContributions : "")
                          + ")";
                 return false;
             }
@@ -258,6 +293,24 @@ namespace MaverickFresh.FlightDynamics
             return !float.IsNaN(v.x) && !float.IsInfinity(v.x)
                 && !float.IsNaN(v.y) && !float.IsInfinity(v.y)
                 && !float.IsNaN(v.z) && !float.IsInfinity(v.z);
+        }
+    }
+
+    /// <summary>
+    /// What a ground-reaction model contributes in one step: force and moment about the centre of mass in aero body axes
+    /// (X forward, Y right, Z down), plus contact facts for the game (weight on wheels, wheels in contact).
+    /// </summary>
+    [Serializable]
+    public struct MavGroundReactionLoads
+    {
+        public Vector3 forceAeroBodyN;
+        public Vector3 momentAeroBodyNm;
+        public int wheelsInContact;
+        public bool weightOnWheels;
+
+        public static MavGroundReactionLoads Zero
+        {
+            get { return new MavGroundReactionLoads(); }
         }
     }
 }
